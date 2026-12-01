@@ -5,14 +5,15 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Sanele Hlatshwayo | AI &amp; Automation for Small Businesses</title>
   <meta name="description" content="Practical AI workflows, dashboards and websites for small businesses in Johannesburg, South Africa." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&family=Public+Sans:wght@400;600&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="css/styles.css" />
 </head>
 <body>
   <header class="navbar">
     <div class="container nav-inner">
-      <a href="#top" class="brand" aria-label="Sanele Hlatshwayo, home">
-        <span class="brand-mark">SH</span><span class="brand-name">Sanele Hlatshwayo</span>
-      </a>
+      <a href="#top" class="brand">Sanele Hlatshwayo</a>
       <nav aria-label="Primary">
         <ul class="nav-links">
           <li><a href="#services">Services</a></li>
@@ -26,42 +27,55 @@
   <main id="top">
     <section class="hero">
       <div class="container hero-inner">
-        <h1>Practical <span>AI &amp; Automation</span> Built for Growing Businesses.</h1>
+        <h1>Practical AI and automation for growing businesses.</h1>
         <p class="hero-lead">I help small businesses turn everyday admin bottlenecks into reliable software and AI workflows, with your team approving every step.</p>
-        <a href="#contact" class="btn btn-primary">Schedule a Discovery Call</a>
-        <p class="hero-location">Johannesburg, South Africa &bull; Local &amp; Remote</p>
+        <a href="#contact" class="btn">Schedule a discovery call</a>
+        <p class="hero-location">Based in Johannesburg, South Africa. Working locally and remotely.</p>
       </div>
     </section>
 
-    <section class="section" id="services">
+    <section class="section section-tint" id="services">
       <div class="container">
         <h2 class="section-title">What I do</h2>
-        <div class="cards">
-          <article class="card">
-            <h3>AI Workflow Automation</h3>
+        <ul class="services">
+          <li class="service">
+            <h3>AI workflow automation</h3>
             <p>Safe, approval-based AI for repetitive admin like quote follow-ups and customer replies.</p>
-          </article>
-          <article class="card">
-            <h3>Dashboards &amp; Reporting</h3>
+          </li>
+          <li class="service">
+            <h3>Dashboards and reporting</h3>
             <p>Turn messy spreadsheets into clear Power BI dashboards you can check in minutes.</p>
-          </article>
-          <article class="card">
-            <h3>Websites &amp; Custom Tools</h3>
+          </li>
+          <li class="service">
+            <h3>Websites and custom tools</h3>
             <p>Fast, simple websites and small internal tools built around how your business works.</p>
-          </article>
-        </div>
+          </li>
+        </ul>
       </div>
     </section>
 
-    <section class="section section-white" id="work">
+    <section class="section" id="work">
       <div class="container">
         <h2 class="section-title">Current project</h2>
         <article class="project">
-          <h3>AI-Assisted Quotation Follow-Up System</h3>
-          <p>For small service businesses, like plumbers and electricians, who lose jobs when quotes are not followed up. Rules written in Python decide who to follow up and when. AI only drafts the message, and you approve it before anything is sent.</p>
-          <ul class="tags">
-            <li>Python</li><li>FastAPI</li><li>SQL</li>
-          </ul>
+          <div>
+            <h3>Quotation follow-up system</h3>
+            <p>For small service businesses, like plumbers and electricians, who lose jobs when quotes are not followed up. Rules written in Python decide who to follow up and when. AI only drafts the message, and you approve it before anything is sent.</p>
+            <ul class="tags">
+              <li>Python</li><li>FastAPI</li><li>SQL</li>
+            </ul>
+          </div>
+          <figure>
+            <div class="draft" role="img" aria-label="Example screen: a drafted follow-up message for a geyser quote, waiting for approval">
+              <div class="draft-head">Follow-up ready for approval</div>
+              <div class="draft-body">
+                <p class="draft-quote"><strong>Geyser replacement, R8,450</strong><br />Quote sent 5 days ago to Thabo</p>
+                <p class="draft-msg">Hi Thabo, just checking that you received our quote for the geyser replacement. Happy to answer any questions or book a date that suits you.</p>
+                <div class="draft-actions" aria-hidden="true"><span class="draft-approve">Approve and send</span><span class="draft-edit">Edit</span></div>
+              </div>
+            </div>
+            <figcaption class="draft-caption">Example only. Nothing is sent until you approve it.</figcaption>
+          </figure>
         </article>
       </div>
     </section>
@@ -71,17 +85,19 @@
         <h2 class="section-title">Let&rsquo;s talk</h2>
         <p class="contact-lead">Tell me what slows your business down, and we&rsquo;ll set up a short chat.</p>
         <div class="contact-actions">
-          <a href="https://wa.me/27715199674" class="btn btn-primary" target="_blank" rel="noopener noreferrer">Message on WhatsApp</a>
-          <a href="mailto:sanelehlatshwayo43@gmail.com" class="btn btn-outline">Email me</a>
+          <a href="https://wa.me/27715199674" class="btn" target="_blank" rel="noopener noreferrer">Message on WhatsApp</a>
+          <a href="mailto:sanelehlatshwayo43@gmail.com" class="contact-email">sanelehlatshwayo43@gmail.com</a>
         </div>
-        <p class="contact-meta">sanelehlatshwayo43@gmail.com &bull; 071 519 9674</p>
-        <p class="contact-meta">BSc Software Development student (BYU&ndash;Idaho) &bull; Python, SQL, Power BI, Azure AI</p>
+        <div class="contact-meta">
+          <p>Phone: 071 519 9674</p>
+          <p>BSc Software Development student at BYU&ndash;Idaho. Python, SQL, Power BI and Azure AI.</p>
+        </div>
       </div>
     </section>
   </main>
 
   <footer>
-    <div class="container">Sanele Hlatshwayo &bull; Johannesburg, South Africa</div>
+    <div class="container">Sanele Hlatshwayo, Johannesburg, South Africa</div>
   </footer>
 </body>
 </html>
