@@ -8,7 +8,7 @@
 }
 *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
 html{scroll-behavior:smooth;scroll-padding-top:72px;font-size:16px}
-body{font-family:var(--body);font-size:1.0625rem;line-height:1.65;color:var(--ink);background:var(--paper);-webkit-font-smoothing:antialiased}
+body{font-family:var(--body);font-size:1.125rem;line-height:1.65;color:var(--ink);background:var(--paper);-webkit-font-smoothing:antialiased}
 a{color:inherit}
 h1,h2,h3{font-family:var(--display);line-height:1.1;letter-spacing:-.02em}
 .container{width:100%;max-width:var(--max-width);margin:0 auto;padding:0 24px}
@@ -16,7 +16,7 @@ h1,h2,h3{font-family:var(--display);line-height:1.1;letter-spacing:-.02em}
 .section-dark :focus-visible{outline-color:var(--signal)}
 
 /* Button: one style, works on light and dark */
-.btn{display:inline-block;padding:14px 28px;background:var(--signal);color:var(--ink);border:2px solid var(--ink);border-radius:6px;font-family:var(--body);font-size:1rem;font-weight:600;text-decoration:none;transition:transform .15s ease,box-shadow .15s ease}
+.btn{display:inline-block;padding:17px 32px;background:var(--signal);color:var(--ink);border:2px solid var(--ink);border-radius:6px;font-family:var(--body);font-size:1.125rem;font-weight:600;text-decoration:none;transition:transform .15s ease,box-shadow .15s ease}
 .btn:hover{transform:translate(-2px,-2px);box-shadow:3px 3px 0 var(--ink)}
 .section-dark .btn{border-color:var(--signal)}
 .section-dark .btn:hover{box-shadow:3px 3px 0 #fff}
@@ -50,10 +50,7 @@ h1,h2,h3{font-family:var(--display);line-height:1.1;letter-spacing:-.02em}
 
 /* Project */
 .project{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:48px;align-items:center}
-.project h3{font-size:1.5rem;font-weight:800;margin-bottom:14px}
-.project p{color:var(--steel);max-width:32em;margin-bottom:20px}
-.tags{display:flex;flex-wrap:wrap;gap:8px;list-style:none}
-.tags li{font-size:.85rem;font-weight:600;padding:3px 12px;border:1px solid var(--steel);border-radius:999px;color:var(--ink)}
+.project>p{color:var(--steel);font-size:1.15rem;max-width:30em}
 
 /* Example follow-up draft (illustration, not interactive) */
 .draft{background:var(--paper);border:2px solid var(--ink);border-radius:8px;overflow:hidden}
