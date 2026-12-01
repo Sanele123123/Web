@@ -72,11 +72,6 @@ h1,h2,h3{font-family:var(--display);line-height:1.1;letter-spacing:-.02em}
 .contact-inner{max-width:var(--max-width)}
 .contact-lead{font-size:1.25rem;color:#cbd5e1;max-width:30em;margin-bottom:32px}
 .contact-email{display:inline-block;margin-left:20px;font-weight:600;color:#fff}
-.contact-meta{margin-top:36px;font-size:.95rem;color:#aab4c3}
-.contact-meta p+p{margin-top:4px}
-
-/* Footer */
-footer{padding:24px 0;font-size:.9rem;color:var(--steel);border-top:1px solid var(--line)}
 
 /* Small screens */
 @media(max-width:760px){
