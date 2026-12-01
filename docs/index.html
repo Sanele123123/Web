@@ -3,25 +3,21 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Sanele Hlatshwayo | AI Implementation Consultant &amp; Software Developer</title>
-  <meta name="description" content="Practical AI implementation, workflow automation, business intelligence, and software solutions for small and medium businesses in Johannesburg, South Africa." />
+  <title>Sanele Hlatshwayo | AI &amp; Automation for Small Businesses</title>
+  <meta name="description" content="Practical AI workflows, dashboards and websites for small businesses in Johannesburg, South Africa." />
   <link rel="stylesheet" href="css/styles.css" />
-  <script src="js/script.js" defer></script>
 </head>
 <body>
   <header class="navbar">
     <div class="container nav-inner">
-      <a href="#top" class="brand" aria-label="Sanele Hlatshwayo Home">
-        <span class="brand-mark">SH</span><span>Sanele Hlatshwayo</span>
+      <a href="#top" class="brand" aria-label="Sanele Hlatshwayo, home">
+        <span class="brand-mark">SH</span><span class="brand-name">Sanele Hlatshwayo</span>
       </a>
-      <button class="menu-toggle" id="menuToggle" aria-label="Toggle navigation" aria-expanded="false">&#9776;</button>
       <nav aria-label="Primary">
-        <ul class="nav-links" id="navLinks">
+        <ul class="nav-links">
           <li><a href="#services">Services</a></li>
-          <li><a href="#finder">AI Scope Finder</a></li>
-          <li><a href="#projects">Projects</a></li>
-          <li><a href="#about">Credentials</a></li>
-          <li><a href="#contact" class="btn btn-primary nav-cta">Book a Consultation</a></li>
+          <li><a href="#work">Work</a></li>
+          <li><a href="#contact">Contact</a></li>
         </ul>
       </nav>
     </div>
@@ -29,180 +25,63 @@
 
   <main id="top">
     <section class="hero">
-      <div class="container hero-grid">
-        <div>
-          <div class="hero-badge"><span class="hero-badge-dot"></span>AI Implementation Consultant &bull; Johannesburg, South Africa</div>
-          <h1>Practical <span>AI &amp; Automation</span> Built for Growing Businesses.</h1>
-          <p class="hero-lead">I help small and medium businesses turn everyday operational bottlenecks into reliable, human-in-the-loop software and AI workflows—combining software development, Microsoft Azure AI, and Power BI analytics without the hype.</p>
-          <div class="hero-actions">
-            <a href="#contact" class="btn btn-primary">Schedule a Discovery Call</a>
-            <a href="#projects" class="btn btn-outline-dark">Explore My Work</a>
-          </div>
-          <div class="hero-meta">
-            <div><strong>Focus:</strong> SME AI Workflows &amp; BI</div>
-            <div><strong>Education:</strong> BSc Software Development (BYU&ndash;Idaho)</div>
-            <div><strong>Training:</strong> 30+ AI, Data &amp; BI Courses</div>
-          </div>
+      <div class="container hero-inner">
+        <h1>Practical <span>AI &amp; Automation</span> Built for Growing Businesses.</h1>
+        <p class="hero-lead">I help small businesses turn everyday admin bottlenecks into reliable software and AI workflows, with your team approving every step.</p>
+        <a href="#contact" class="btn btn-primary">Schedule a Discovery Call</a>
+        <p class="hero-location">Johannesburg, South Africa &bull; Local &amp; Remote</p>
+      </div>
+    </section>
+
+    <section class="section" id="services">
+      <div class="container">
+        <h2 class="section-title">What I do</h2>
+        <div class="cards">
+          <article class="card">
+            <h3>AI Workflow Automation</h3>
+            <p>Safe, approval-based AI for repetitive admin like quote follow-ups and customer replies.</p>
+          </article>
+          <article class="card">
+            <h3>Dashboards &amp; Reporting</h3>
+            <p>Turn messy spreadsheets into clear Power BI dashboards you can check in minutes.</p>
+          </article>
+          <article class="card">
+            <h3>Websites &amp; Custom Tools</h3>
+            <p>Fast, simple websites and small internal tools built around how your business works.</p>
+          </article>
         </div>
-        <aside class="hero-card" aria-label="Engineering Principles">
-          <div class="hero-card-header"><span class="hero-card-title">How I Build AI Systems</span><span class="hero-card-pill">Zero-Hype Approach</span></div>
-          <ul class="principle-list">
-            <li class="principle-item"><span class="principle-num">01</span><div><h3>Deterministic Logic First</h3><p>Your database and business rules control truth, dates, and permissions—not unpredictable prompts.</p></div></li>
-            <li class="principle-item"><span class="principle-num">02</span><div><h3>Human-in-the-Loop Control</h3><p>AI drafts, summarizes, and prepares actions; your team reviews and approves before anything goes to a customer.</p></div></li>
-            <li class="principle-item"><span class="principle-num">03</span><div><h3>Measured Against Real Operations</h3><p>Every workflow is paired with clear SQL, Power BI, or Tableau reporting so you can track tangible time saved.</p></div></li>
+      </div>
+    </section>
+
+    <section class="section section-white" id="work">
+      <div class="container">
+        <h2 class="section-title">Current project</h2>
+        <article class="project">
+          <h3>AI-Assisted Quotation Follow-Up System</h3>
+          <p>For small service businesses, like plumbers and electricians, who lose jobs when quotes are not followed up. Rules written in Python decide who to follow up and when. AI only drafts the message, and you approve it before anything is sent.</p>
+          <ul class="tags">
+            <li>Python</li><li>FastAPI</li><li>SQL</li>
           </ul>
-        </aside>
-      </div>
-    </section>
-
-    <section class="section section-white" id="services">
-      <div class="container">
-        <div class="section-header">
-          <span class="eyebrow">Consulting Services</span>
-          <h2 class="section-title">Practical Ways I Help Your Business Adopt AI</h2>
-          <p class="section-subtitle">Designed for South African SMEs, service businesses, and founders who want clear, maintainable systems rather than complex enterprise tools.</p>
-        </div>
-        <div class="cards-grid">
-          <article class="card">
-            <div class="card-icon" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v4M12 18v4M4.93 4.93l2.83 2.83M16.24 16.24l2.83 2.83M2 12h4M18 12h4M4.93 19.07l2.83-2.83M16.24 7.76l2.83-2.83"/></svg></div>
-            <h3>AI Workflow &amp; Process Automation</h3>
-            <p>Identify repetitive admin tasks—like quotation follow-ups, customer drafting, and meeting coordination—and design safe, approval-based AI workflows.</p>
-            <ul class="card-list"><li>Business process mapping &amp; bottleneck audits</li><li>Human-in-the-loop Generative AI integration</li><li>Microsoft Azure AI &amp; Copilot enablement</li></ul>
-          </article>
-          <article class="card">
-            <div class="card-icon teal" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M7 15l3-3 3 2 4-5"/></svg></div>
-            <h3>Business Intelligence &amp; Data Dashboards</h3>
-            <p>Turn scattered spreadsheets and operational records into clean, decision-ready dashboards so you can spot trends and act faster.</p>
-            <ul class="card-list"><li>Power BI data modeling &amp; DAX reporting</li><li>Tableau &amp; Microsoft Excel dashboards</li><li>SQL data cleaning &amp; transformation</li></ul>
-          </article>
-          <article class="card">
-            <div class="card-icon" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg></div>
-            <h3>Custom Software &amp; Web Prototypes</h3>
-            <p>Build lightweight internal tools, backend prototypes, and business websites that connect cleanly to your data and daily operations.</p>
-            <ul class="card-list"><li>Python &amp; FastAPI backend prototypes</li><li>Responsive HTML5, CSS3 &amp; JavaScript sites</li><li>Relational database design (SQLite / PostgreSQL)</li></ul>
-          </article>
-        </div>
-      </div>
-    </section>
-
-    <section class="section section-dark" id="finder">
-      <div class="container">
-        <div class="section-header"><span class="eyebrow">Interactive Tool</span><h2 class="section-title">Not Sure Where AI Fits in Your Business?</h2><p class="section-subtitle">Pick your biggest operational bottleneck below to see a practical, low-risk starting point.</p></div>
-        <div class="finder-box">
-          <div class="finder-options" role="tablist" aria-label="Business Bottlenecks">
-            <button class="finder-btn active" data-scenario="quotes" role="tab" aria-selected="true"><strong>Quotes Go Cold Without Follow-Up</strong><span>You send quotes, get busy on-site, and lose jobs because nobody followed up in time.</span></button>
-            <button class="finder-btn" data-scenario="reporting" role="tab" aria-selected="false"><strong>Messy Spreadsheets &amp; Slow Reporting</strong><span>Numbers live across Excel files and emails, making weekly decisions guesswork.</span></button>
-            <button class="finder-btn" data-scenario="admin" role="tab" aria-selected="false"><strong>Repetitive Admin &amp; Meeting Follow-Ups</strong><span>Hours are lost drafting routine messages, summarizing notes, and tracking tasks.</span></button>
-            <button class="finder-btn" data-scenario="web" role="tab" aria-selected="false"><strong>Need a Clear Digital Presence or MVP</strong><span>You have a service or product idea and need a focused website or working prototype.</span></button>
-          </div>
-          <div class="finder-result" id="finderResult" aria-live="polite">
-            <span class="finder-tag" id="resultTag">Recommended Starting Point</span>
-            <h3 id="resultTitle">Human-in-the-Loop Quotation Follow-Up System</h3>
-            <p id="resultDesc">Start with a lightweight tracking database paired with a deterministic rules engine that flags overdue quotes and lets AI draft polite, context-aware follow-up messages for your one-click approval.</p>
-            <ul class="finder-bullets" id="resultBullets"><li><span>&rarr;</span> Zero autonomous spamming—every message requires your approval first.</li><li><span>&rarr;</span> Built with Python rules so eligibility, dates, and duplicates stay 100% accurate.</li><li><span>&rarr;</span> Ideal for plumbing, electrical, and local service businesses.</li></ul>
-            <a href="#contact" class="btn btn-primary" id="finderCta">Discuss This Solution</a>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <section class="section" id="projects">
-      <div class="container">
-        <div class="section-header"><span class="eyebrow">Selected Work</span><h2 class="section-title">Real Systems &amp; Entrepreneurial Builds</h2><p class="section-subtitle">Hands-on projects focused on solving practical business problems with clean architecture and straightforward user experiences.</p></div>
-        <div class="projects-grid">
-          <article class="project-card featured">
-            <div>
-              <span class="project-status status-active">Active Build &bull; South Africa</span>
-              <h3>AI-Assisted Quotation Follow-Up System</h3>
-              <p>A practical follow-up system designed for small service businesses in Johannesburg—starting with plumbing and electrical contractors—who lose revenue when sent quotes are not followed up consistently.</p>
-              <p>Built around strict separation of concerns: deterministic Python logic handles quote eligibility, timing, and duplicate prevention, while AI is scoped strictly to drafting and summarizing messages under mandatory human approval.</p>
-              <div class="tech-tags"><span class="tech-tag">Python</span><span class="tech-tag">FastAPI</span><span class="tech-tag">SQLite / PostgreSQL</span><span class="tech-tag">Unit-Tested Rules Engine</span><span class="tech-tag">Human-in-the-Loop AI</span></div>
-            </div>
-            <div class="arch-box"><h4>System Architecture</h4><div class="arch-step"><strong>1. Authoritative Database</strong><span>Stores quotes, statuses, and customer records cleanly.</span></div><div class="arch-step"><strong>2. Deterministic Python Engine</strong><span>Controls follow-up eligibility, timing, and duplicate checks.</span></div><div class="arch-step"><strong>3. Scoped AI Drafting Layer</strong><span>Generates natural, tailored follow-up drafts &amp; summaries.</span></div><div class="arch-step"><strong>4. Mandatory Human Approval</strong><span>Business owner reviews and approves before anything is sent.</span></div></div>
-          </article>
-          <article class="project-card"><span class="project-status status-exited">Founder &bull; Exited</span><h3>Sanoma (BBP Website Builder)</h3><p>Founded a guided AI website-discovery and website-building concept designed specifically for non-technical small business owners. Replaced intimidating forms with a step-by-step discovery journey that translates business goals into clear sitemaps, copy, and web layouts.</p><div class="tech-tags"><span class="tech-tag">Product Strategy</span><span class="tech-tag">AI UX Design</span><span class="tech-tag">SME Enablement</span><span class="tech-tag">Web Technologies</span></div></article>
-          <article class="project-card"><span class="project-status status-ongoing">2025 &ndash; Present</span><h3>Independent AI &amp; Software Development</h3><p>Ongoing research, prototyping, and development of practical technology solutions across backend APIs, data analytics dashboards, and AI-assisted business workflows—plus community leadership experience managing agendas, records, and action tracking as an Executive Secretary.</p><div class="tech-tags"><span class="tech-tag">Azure AI</span><span class="tech-tag">Power BI &amp; DAX</span><span class="tech-tag">SQL &amp; Tableau</span><span class="tech-tag">GitHub</span></div></article>
-        </div>
-      </div>
-    </section>
-
-    <section class="section section-white" id="process">
-      <div class="container">
-        <div class="section-header"><span class="eyebrow">Engagement Process</span><h2 class="section-title">Simple, Transparent Steps From Idea to Working Tool</h2></div>
-        <div class="process-grid">
-          <div class="process-step"><div class="step-number">STEP 01</div><h3>Discovery Call</h3><p>We map your current workflow, pinpoint where time or revenue is leaking, and agree on one high-impact problem to solve first.</p></div>
-          <div class="process-step"><div class="step-number">STEP 02</div><h3>Clear Specification</h3><p>Before writing code or configuring AI, we document exact rules, data sources, and approval checkpoints in plain language.</p></div>
-          <div class="process-step"><div class="step-number">STEP 03</div><h3>Incremental Build</h3><p>I deliver working, tested milestones step by step—with clear explanations so you always understand what is being built.</p></div>
-          <div class="process-step"><div class="step-number">STEP 04</div><h3>Handover &amp; Support</h3><p>You receive clean documentation, walkthrough instructions, and ongoing support as your team adopts the workflow.</p></div>
-        </div>
-      </div>
-    </section>
-
-    <section class="section" id="about">
-      <div class="container">
-        <div class="section-header"><span class="eyebrow">Background &amp; Credentials</span><h2 class="section-title">Technical Foundation Meets Business Thinking</h2></div>
-        <div class="about-grid">
-          <div class="bio-card">
-            <h3>About Sanele Hlatshwayo</h3>
-            <p>I am an AI implementation consultant and aspiring software developer based in Johannesburg, South Africa. Currently pursuing a Bachelor's degree in Software Development through Brigham Young University&ndash;Idaho, I combine technical engineering fundamentals with an entrepreneurial mindset.</p>
-            <p>Having founded and exited a small-business website builder concept and actively building AI workflow systems for local service contractors, I focus on technology that is practical, maintainable, and grounded in how real businesses actually operate.</p>
-            <div class="edu-block"><h4>Education</h4><strong>Bachelor&rsquo;s Degree in Software Development</strong><span>Brigham Young University&ndash;Idaho (BYU&ndash;Idaho) &bull; Currently Pursuing</span></div>
-            <div class="edu-block"><h4>Core Technical Stack</h4><div class="tech-tags" style="margin-top: 10px;"><span class="tech-tag">Python</span><span class="tech-tag">SQL</span><span class="tech-tag">JavaScript</span><span class="tech-tag">HTML5 &amp; CSS3</span><span class="tech-tag">Microsoft Azure AI</span><span class="tech-tag">Generative AI</span><span class="tech-tag">Power BI &amp; DAX</span><span class="tech-tag">Tableau</span><span class="tech-tag">Git &amp; GitHub</span><span class="tech-tag">Microsoft Excel</span></div></div>
-          </div>
-          <div>
-            <div class="filter-tabs" role="tablist" aria-label="Filter Certifications">
-              <button class="filter-tab active" data-filter="all">All Training (14)</button><button class="filter-tab" data-filter="ai">Artificial Intelligence</button><button class="filter-tab" data-filter="data">Programming &amp; Data</button><button class="filter-tab" data-filter="bi">Business Intelligence</button>
-            </div>
-            <div class="cert-list" id="certList">
-              <div class="cert-item" data-category="ai"><div><strong>Microsoft Azure AI Essentials</strong><span>Microsoft &amp; LinkedIn</span></div><span class="cert-badge">AI</span></div>
-              <div class="cert-item" data-category="ai"><div><strong>Career Essentials in Generative AI</strong><span>Microsoft &amp; LinkedIn</span></div><span class="cert-badge">AI</span></div>
-              <div class="cert-item" data-category="ai"><div><strong>Introduction to Artificial Intelligence</strong><span>Professional Training</span></div><span class="cert-badge">AI</span></div>
-              <div class="cert-item" data-category="ai"><div><strong>Ethics in the Age of Generative AI</strong><span>Professional Training</span></div><span class="cert-badge">AI</span></div>
-              <div class="cert-item" data-category="ai"><div><strong>What Is Generative AI?</strong><span>Professional Training</span></div><span class="cert-badge">AI</span></div>
-              <div class="cert-item" data-category="data"><div><strong>SQL Essential Training</strong><span>Programming &amp; Data</span></div><span class="cert-badge data">Data</span></div>
-              <div class="cert-item" data-category="data"><div><strong>Python Functions for Data Science</strong><span>Programming &amp; Data</span></div><span class="cert-badge data">Data</span></div>
-              <div class="cert-item" data-category="data"><div><strong>Data Science Foundations: Data Mining in Python</strong><span>Programming &amp; Data</span></div><span class="cert-badge data">Data</span></div>
-              <div class="cert-item" data-category="data"><div><strong>Hands-On Data Science Using SQL, Tableau, Python, and Spark</strong><span>Programming &amp; Data</span></div><span class="cert-badge data">Data</span></div>
-              <div class="cert-item" data-category="bi"><div><strong>Power BI Data Modeling with DAX</strong><span>Business Intelligence</span></div><span class="cert-badge bi">BI</span></div>
-              <div class="cert-item" data-category="bi"><div><strong>Designing &amp; Developing a Power BI Data Model</strong><span>Business Intelligence</span></div><span class="cert-badge bi">BI</span></div>
-              <div class="cert-item" data-category="bi"><div><strong>Creating Reports in Power BI</strong><span>Business Intelligence</span></div><span class="cert-badge bi">BI</span></div>
-              <div class="cert-item" data-category="bi"><div><strong>Cleaning, Transforming &amp; Loading Data in Power BI</strong><span>Business Intelligence</span></div><span class="cert-badge bi">BI</span></div>
-              <div class="cert-item" data-category="bi"><div><strong>Excel Essential Training (Microsoft 365)</strong><span>Business Intelligence</span></div><span class="cert-badge bi">BI</span></div>
-            </div>
-          </div>
-        </div>
+        </article>
       </div>
     </section>
 
     <section class="section section-dark" id="contact">
-      <div class="container contact-grid">
-        <div>
-          <span class="eyebrow">Get In Touch</span><h2 class="section-title">Let&rsquo;s Talk About Your Workflow</h2>
-          <p class="section-subtitle">Whether you want to automate quote follow-ups, clean up business reporting in Power BI, or explore where AI makes practical sense for your team, send a quick message and we&rsquo;ll schedule a short discovery chat.</p>
-          <div class="contact-info-list">
-            <a href="mailto:sanelehlatshwayo43@gmail.com" class="contact-info-item"><div><div class="contact-label">Email</div><div class="contact-value">sanelehlatshwayo43@gmail.com</div></div></a>
-            <a href="tel:+27715199674" class="contact-info-item"><div><div class="contact-label">Phone / WhatsApp</div><div class="contact-value">071 519 9674</div></div></a>
-            <a href="https://github.com/sanele123123/Grenade-" target="_blank" rel="noopener noreferrer" class="contact-info-item"><div><div class="contact-label">GitHub</div><div class="contact-value">github.com/sanele123123/Grenade-</div></div></a>
-            <div class="contact-info-item"><div><div class="contact-label">Location</div><div class="contact-value">Johannesburg, South Africa (Local &amp; Remote)</div></div></div>
-          </div>
+      <div class="container contact-inner">
+        <h2 class="section-title">Let&rsquo;s talk</h2>
+        <p class="contact-lead">Tell me what slows your business down, and we&rsquo;ll set up a short chat.</p>
+        <div class="contact-actions">
+          <a href="https://wa.me/27715199674" class="btn btn-primary" target="_blank" rel="noopener noreferrer">Message on WhatsApp</a>
+          <a href="mailto:sanelehlatshwayo43@gmail.com" class="btn btn-outline">Email me</a>
         </div>
-        <form class="contact-form" id="contactForm">
-          <div class="form-row">
-            <div class="form-group"><label for="name">Your Name</label><input type="text" id="name" name="name" placeholder="e.g. Thabo Mokoena" required /></div>
-            <div class="form-group"><label for="business">Business Name</label><input type="text" id="business" name="business" placeholder="e.g. Mokoena Plumbing" /></div>
-          </div>
-          <div class="form-row">
-            <div class="form-group"><label for="email">Email Address</label><input type="email" id="email" name="email" placeholder="you@company.co.za" required /></div>
-            <div class="form-group"><label for="topic">Area of Interest</label><select id="topic" name="topic"><option value="AI Workflow &amp; Quotation Follow-Up">AI Workflow &amp; Quotation Follow-Up</option><option value="Power BI / Data Reporting">Power BI / Data Reporting</option><option value="AI Admin &amp; Process Automation">AI Admin &amp; Process Automation</option><option value="Custom Software / Website Prototype">Custom Software / Website Prototype</option><option value="General AI Consultation">General AI Consultation</option></select></div>
-          </div>
-          <div class="form-group"><label for="message">Tell Me About the Bottleneck You Want to Solve</label><textarea id="message" name="message" rows="4" placeholder="Briefly describe your current process and what you'd like to improve..." required></textarea></div>
-          <div class="form-actions"><button type="submit" class="btn btn-primary">Send Inquiry via Email</button><button type="button" class="btn btn-outline-dark" id="copyInquiryBtn">Copy Message</button></div>
-          <div class="form-feedback" id="formFeedback" role="status" aria-live="polite"></div>
-        </form>
+        <p class="contact-meta">sanelehlatshwayo43@gmail.com &bull; 071 519 9674</p>
+        <p class="contact-meta">BSc Software Development student (BYU&ndash;Idaho) &bull; Python, SQL, Power BI, Azure AI</p>
       </div>
     </section>
   </main>
 
-  <footer><div class="container footer-inner"><div>&copy; <span id="year"></span> Sanele Hlatshwayo. AI Implementation Consultant &bull; Johannesburg, South Africa.</div><div class="footer-links"><a href="#services">Services</a><a href="#projects">Projects</a><a href="#about">Credentials</a><a href="#contact">Contact</a></div></div></footer>
+  <footer>
+    <div class="container">Sanele Hlatshwayo &bull; Johannesburg, South Africa</div>
+  </footer>
 </body>
 </html>
