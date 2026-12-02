@@ -6,7 +6,7 @@ A simple site with a login and dashboard. There is no build step.
 - `login.html`, `dashboard.html`: log in and the user's dashboard
 - `css/styles.css`: styling
 - `js/supabase-client.js`: connects to Supabase (public URL and publishable key only)
-- `js/login.js`, `js/dashboard.js`: page behaviour
+- `js/login.js`, `js/dashboard.js`, `js/numbers.js`: page behaviour (numbers.js draws the sales and costs chart and table)
 - `js/vendor/supabase.js`: copy of supabase-js 2.120.0, kept in the repo so the login page does not load code from a third party
 
 Access to data is controlled by Row Level Security rules in the Supabase database, not by the pages. Never commit the `service_role` key.

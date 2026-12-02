@@ -8,7 +8,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&family=Public+Sans:wght@400;600&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="css/styles.css?v=3" />
+  <link rel="stylesheet" href="css/styles.css?v=4" />
 </head>
 <body>
   <header class="navbar">
@@ -90,6 +90,71 @@
         </div>
         <p class="auth-help" id="leadEmpty" hidden>No leads yet. Enquiries from your website will appear here.</p>
       </section>
+
+      <section class="numbers quotes" aria-labelledby="numbersTitle">
+        <h2 id="numbersTitle">Business numbers</h2>
+
+        <div class="field num-business" id="nBusinessRow" hidden>
+          <label for="nBusiness">Business</label>
+          <select id="nBusiness"></select>
+        </div>
+
+        <form id="numbersForm" class="quote-form" hidden novalidate>
+          <div class="field">
+            <label for="nMonth">Month</label>
+            <input type="month" id="nMonth" required />
+          </div>
+          <div class="field">
+            <label for="nSales">Sales (rand)</label>
+            <input type="number" id="nSales" min="0" step="0.01" inputmode="decimal" required />
+          </div>
+          <div class="field">
+            <label for="nCosts">Costs (rand)</label>
+            <input type="number" id="nCosts" min="0" step="0.01" inputmode="decimal" required />
+          </div>
+          <div class="field">
+            <label for="nNotes">Notes (optional)</label>
+            <input type="text" id="nNotes" maxlength="300" autocomplete="off" />
+          </div>
+          <button type="submit" class="btn" id="numbersBtn">Save month</button>
+        </form>
+        <p class="auth-help" id="numbersHint" hidden>Saving a month that already has numbers replaces them.</p>
+        <p class="auth-message" id="numbersMsg" role="status"></p>
+
+        <div class="viz-root" id="vizRoot" hidden>
+          <div class="viz-head">
+            <div>
+              <h3>Sales and costs by month</h3>
+              <p class="viz-sub">Last 12 months, in rand</p>
+            </div>
+            <ul class="viz-legend" aria-label="Key">
+              <li><span class="viz-swatch s1"></span>Sales</li>
+              <li><span class="viz-swatch s2"></span>Costs</li>
+            </ul>
+          </div>
+          <div class="viz-wrap" id="vizWrap">
+            <svg id="vizSvg" class="viz-svg" role="group" aria-label="Chart of sales and costs by month"></svg>
+            <div class="viz-tip" id="vizTip" hidden></div>
+          </div>
+        </div>
+
+        <div class="table-wrap" hidden>
+          <table id="numbersTable" class="data-table">
+            <thead>
+              <tr>
+                <th scope="col">Month</th>
+                <th scope="col">Sales</th>
+                <th scope="col">Costs</th>
+                <th scope="col">Profit</th>
+                <th scope="col">Notes</th>
+                <th scope="col"><span class="sr-only">Edit</span></th>
+              </tr>
+            </thead>
+            <tbody id="numbersRows"></tbody>
+          </table>
+        </div>
+        <p class="auth-help" id="numbersEmpty" hidden>No numbers yet. Add your first month above.</p>
+      </section>
     </div>
     <div class="container auth-inner" id="loading">
       <p class="auth-lead">Loading...</p>
@@ -97,7 +162,8 @@
   </main>
 
   <script src="js/vendor/supabase.js"></script>
-  <script src="js/supabase-client.js?v=3"></script>
-  <script src="js/dashboard.js?v=3"></script>
+  <script src="js/supabase-client.js?v=4"></script>
+  <script src="js/numbers.js?v=4"></script>
+  <script src="js/dashboard.js?v=4"></script>
 </body>
 </html>

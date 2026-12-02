@@ -279,5 +279,6 @@ db.auth.getSession().then(function (result) {
       document.getElementById("dash").hidden = false;
       loadQuotes();
       loadLeads();
+      initNumbers({ isOwner: state.isOwner, businessId: state.businessId });
     });
 });

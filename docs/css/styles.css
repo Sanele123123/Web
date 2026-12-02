@@ -114,7 +114,7 @@ h1,h2,h3{font-family:var(--display);line-height:1.1;letter-spacing:-.02em}
 .quote-form input:focus{border-color:var(--ink)}
 .quote-form .btn{grid-column:1/-1;justify-self:start;cursor:pointer}
 .quote-form .btn:disabled{opacity:.6;cursor:wait;transform:none;box-shadow:none}
-.table-wrap{overflow-x:auto;margin-top:16px}
+.table-wrap{position:relative;overflow-x:auto;margin-top:16px}
 .data-table{width:100%;border-collapse:collapse;font-size:.95rem}
 .data-table th{text-align:left;font-weight:600;color:var(--steel);padding:10px 12px;border-bottom:2px solid var(--ink);white-space:nowrap}
 .data-table td{padding:12px;border-bottom:1px solid var(--line);vertical-align:top}
@@ -122,6 +122,43 @@ h1,h2,h3{font-family:var(--display);line-height:1.1;letter-spacing:-.02em}
 .data-table select{font:inherit;padding:6px 8px;border:1px solid var(--steel);border-radius:6px;background:var(--paper);color:var(--ink)}
 .leads{margin-top:56px}
 .leads h2 .count{font-size:1rem;font-weight:600;color:var(--steel)}
+
+/* Dashboard: business numbers and chart.
+   Chart colours are the validated categorical slots 1 (blue) and 2 (orange). */
+.sr-only{position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+.auth-message.is-ok{color:var(--approve)}
+.numbers .num-business{max-width:320px;margin-bottom:16px}
+.num-business label{display:block;font-weight:600;font-size:.95rem;margin-bottom:6px}
+.num-business select{display:block;width:100%;padding:12px;font:inherit;border:2px solid var(--line);border-radius:6px;background:var(--paper);color:var(--ink)}
+.numbers .quote-form input[type=month]{min-height:48px}
+
+.viz-root{--surface-1:#ffffff;--text-primary:#191919;--text-secondary:#666666;--series-1:#257de0;--series-2:#f47230;--grid:#e7e7e7;--axis:#c2c2c2;margin:28px 0 12px}
+.viz-head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:8px 24px;margin-bottom:12px}
+.viz-head h3{font-size:1.15rem;font-weight:700}
+.viz-sub{font-size:.9rem;color:var(--text-secondary)}
+.viz-legend{display:flex;gap:20px;list-style:none;font-size:.95rem;color:var(--text-secondary)}
+.viz-legend li{display:flex;align-items:center;gap:8px}
+.viz-swatch{width:12px;height:12px;border-radius:3px}
+.viz-swatch.s1,.viz-tip-key.s1{background:var(--series-1)}
+.viz-swatch.s2,.viz-tip-key.s2{background:var(--series-2)}
+.viz-wrap{position:relative;transition:opacity .15s ease}
+.viz-wrap.is-loading{opacity:.5}
+.viz-svg{display:block;width:100%;height:auto}
+.viz-svg text{font-family:inherit;font-size:12px;fill:var(--text-secondary)}
+.viz-grid{stroke:var(--grid);stroke-width:1}
+.viz-axis{stroke:var(--axis);stroke-width:1}
+.viz-bar-s1{fill:var(--series-1)}
+.viz-bar-s2{fill:var(--series-2)}
+.viz-hit{fill:transparent}
+.viz-hit:hover,.viz-hit:focus{fill:rgba(25,25,25,.05);outline:none}
+.viz-hit:focus-visible{stroke:var(--text-primary);stroke-width:2}
+.viz-tip{position:absolute;top:4px;z-index:2;min-width:170px;padding:10px 12px;background:var(--surface-1);border:1px solid var(--axis);border-radius:6px;box-shadow:0 2px 8px rgba(0,0,0,.12);font-size:.9rem;color:var(--text-primary);pointer-events:none}
+.viz-tip-title{margin-bottom:6px;font-size:.85rem;color:var(--text-secondary)}
+.viz-tip-row{display:flex;align-items:center;gap:8px;line-height:1.7}
+.viz-tip-row strong{font-weight:700}
+.viz-tip-row span{color:var(--text-secondary)}
+.viz-tip-key{width:12px;height:3px;border-radius:2px}
+.viz-tip-key.profit{background:var(--text-secondary)}
 
 /* Small screens */
 @media(max-width:760px){
