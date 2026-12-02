@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="noindex" />
+  <title>Dashboard | Sanele Hlatshwayo</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&family=Public+Sans:wght@400;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <header class="navbar">
+    <div class="container nav-inner">
+      <a href="index.html" class="brand">Sanele Hlatshwayo</a>
+      <nav aria-label="Primary">
+        <ul class="nav-links">
+          <li><button type="button" class="link-btn" id="logoutBtn">Log out</button></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main class="auth">
+    <div class="container auth-inner" id="dash" hidden>
+      <h1 id="welcome">Welcome</h1>
+      <p class="auth-lead" id="roleLine"></p>
+      <p class="auth-help">Your quotes, leads and business numbers will appear here.</p>
+    </div>
+    <div class="container auth-inner" id="loading">
+      <p class="auth-lead">Loading...</p>
+    </div>
+  </main>
+
+  <script src="js/vendor/supabase.js"></script>
+  <script src="js/supabase-client.js"></script>
+  <script src="js/dashboard.js"></script>
+</body>
+</html>
