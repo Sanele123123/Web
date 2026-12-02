@@ -3,11 +3,17 @@
 // Note: this page only decides what to SHOW. The real protection is the
 // database rules, which refuse to return or change data for anyone not allowed.
 
-var STATUSES = [
+var QUOTE_STATUSES = [
   ["sent", "Sent"],
   ["followed_up", "Followed up"],
   ["accepted", "Accepted"],
   ["declined", "Declined"]
+];
+var LEAD_STATUSES = [
+  ["new", "New"],
+  ["contacted", "Contacted"],
+  ["won", "Won"],
+  ["lost", "Lost"]
 ];
 
 var state = { businessId: null, isOwner: false };
@@ -17,20 +23,28 @@ var quoteBtn = document.getElementById("quoteBtn");
 var quoteMsg = document.getElementById("quoteMsg");
 var quoteRows = document.getElementById("quoteRows");
 var quoteEmpty = document.getElementById("quoteEmpty");
+var leadMsg = document.getElementById("leadMsg");
+var leadRows = document.getElementById("leadRows");
+var leadEmpty = document.getElementById("leadEmpty");
 
 function goToLogin() {
   window.location.replace("login.html");
 }
 
-function cell(text) {
+// All text goes in with textContent, so nothing a visitor types can run as code.
+function cell(text, className) {
   var td = document.createElement("td");
   td.textContent = text == null ? "" : text;
+  if (className) td.className = className;
   return td;
 }
 
+function localDate(date) {
+  return new Date(date.getTime() - date.getTimezoneOffset() * 60000).toISOString().slice(0, 10);
+}
+
 function todayISO() {
-  var now = new Date();
-  return new Date(now.getTime() - now.getTimezoneOffset() * 60000).toISOString().slice(0, 10);
+  return localDate(new Date());
 }
 
 function daysSince(dateStr) {
@@ -51,21 +65,23 @@ function money(n) {
   return "R" + Number(n).toLocaleString("en-ZA", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
 }
 
-function statusSelect(quote) {
+function statusSelect(options, current, label, onChange) {
   var select = document.createElement("select");
-  select.setAttribute("aria-label", "Status for " + quote.customer_name);
-  STATUSES.forEach(function (s) {
+  select.setAttribute("aria-label", label);
+  options.forEach(function (s) {
     var option = document.createElement("option");
     option.value = s[0];
     option.textContent = s[1];
-    if (s[0] === quote.status) option.selected = true;
+    if (s[0] === current) option.selected = true;
     select.appendChild(option);
   });
   select.addEventListener("change", function () {
-    changeStatus(quote, select);
+    onChange(select);
   });
   return select;
 }
+
+/* ---------- Quotes ---------- */
 
 function renderQuotes(quotes) {
   quoteRows.replaceChildren();
@@ -78,7 +94,11 @@ function renderQuotes(quotes) {
     tr.appendChild(cell(q.sent_on));
     tr.appendChild(cell(waitingText(q)));
     var statusCell = document.createElement("td");
-    statusCell.appendChild(statusSelect(q));
+    statusCell.appendChild(
+      statusSelect(QUOTE_STATUSES, q.status, "Status for " + q.customer_name, function (select) {
+        changeQuoteStatus(q, select);
+      })
+    );
     tr.appendChild(statusCell);
     if (state.isOwner) tr.appendChild(cell(q.businesses ? q.businesses.name : ""));
     quoteRows.appendChild(tr);
@@ -100,7 +120,7 @@ function loadQuotes() {
     });
 }
 
-function changeStatus(quote, select) {
+function changeQuoteStatus(quote, select) {
   quoteMsg.textContent = "";
   var changes = { status: select.value };
   if (select.value === "followed_up") changes.last_followup_on = todayISO();
@@ -162,6 +182,65 @@ quoteForm.addEventListener("submit", function (event) {
     });
 });
 
+/* ---------- Leads ---------- */
+
+function renderLeads(leads) {
+  leadRows.replaceChildren();
+  leadEmpty.hidden = leads.length > 0;
+
+  var newCount = leads.filter(function (l) { return l.status === "new"; }).length;
+  document.getElementById("leadsCount").textContent = newCount ? "(" + newCount + " new)" : "";
+
+  leads.forEach(function (l) {
+    var tr = document.createElement("tr");
+    tr.appendChild(cell(l.name));
+    tr.appendChild(cell(l.contact));
+    tr.appendChild(cell(l.message, "msg"));
+    tr.appendChild(cell(localDate(new Date(l.created_at))));
+    var statusCell = document.createElement("td");
+    statusCell.appendChild(
+      statusSelect(LEAD_STATUSES, l.status, "Status for " + l.name, function (select) {
+        changeLeadStatus(l, select);
+      })
+    );
+    tr.appendChild(statusCell);
+    if (state.isOwner) tr.appendChild(cell(l.businesses ? l.businesses.name : ""));
+    leadRows.appendChild(tr);
+  });
+}
+
+function loadLeads() {
+  return db
+    .from("leads")
+    .select("id, name, contact, message, status, created_at, businesses(name)")
+    .order("created_at", { ascending: false })
+    .then(function (res) {
+      if (res.error) {
+        leadMsg.textContent = "Could not load your leads. Please refresh the page.";
+        return;
+      }
+      renderLeads(res.data);
+    });
+}
+
+function changeLeadStatus(lead, select) {
+  leadMsg.textContent = "";
+  db.from("leads")
+    .update({ status: select.value })
+    .eq("id", lead.id)
+    .then(function (res) {
+      if (res.error) {
+        leadMsg.textContent = "Could not change the status. Please try again.";
+        select.value = lead.status;
+        return;
+      }
+      lead.status = select.value;
+      loadLeads();
+    });
+}
+
+/* ---------- Page start ---------- */
+
 document.getElementById("logoutBtn").addEventListener("click", function () {
   db.auth.signOut().then(goToLogin);
 });
@@ -188,6 +267,7 @@ db.auth.getSession().then(function (result) {
         role + (business ? " • " + business : " • No business linked yet");
 
       document.getElementById("colBusiness").hidden = !state.isOwner;
+      document.getElementById("colLeadBusiness").hidden = !state.isOwner;
       if (state.businessId) {
         document.getElementById("qSent").value = todayISO();
         quoteForm.hidden = false;
@@ -198,5 +278,6 @@ db.auth.getSession().then(function (result) {
       document.getElementById("loading").hidden = true;
       document.getElementById("dash").hidden = false;
       loadQuotes();
+      loadLeads();
     });
 });

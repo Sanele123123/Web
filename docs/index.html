@@ -8,7 +8,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&family=Public+Sans:wght@400;600&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="css/styles.css?v=2" />
+  <link rel="stylesheet" href="css/styles.css?v=3" />
 </head>
 <body>
   <header class="navbar">
@@ -83,8 +83,33 @@
           <a href="https://wa.me/27715199674" class="btn" target="_blank" rel="noopener noreferrer">Chat to me on WhatsApp</a>
           <a href="mailto:sanelehlatshwayo43@gmail.com" class="contact-email">sanelehlatshwayo43@gmail.com</a>
         </div>
+
+        <form id="enquiryForm" class="enquiry" novalidate>
+          <h3>Or send me a message</h3>
+          <div class="enq-field">
+            <label for="eName">Your name</label>
+            <input type="text" id="eName" autocomplete="name" maxlength="100" required />
+          </div>
+          <div class="enq-field">
+            <label for="eContact">Phone number or email</label>
+            <input type="text" id="eContact" autocomplete="email" maxlength="150" required />
+          </div>
+          <div class="enq-field">
+            <label for="eMessage">How can I help?</label>
+            <textarea id="eMessage" rows="4" maxlength="1000" required></textarea>
+          </div>
+          <div class="enq-trap" aria-hidden="true">
+            <label for="eWebsite">Leave this empty</label>
+            <input type="text" id="eWebsite" tabindex="-1" autocomplete="off" />
+          </div>
+          <button type="submit" class="btn" id="enqBtn">Send enquiry</button>
+          <p class="enq-message" id="enqMessage" role="status"></p>
+          <p class="enq-note">I only use your details to reply to your enquiry.</p>
+        </form>
       </div>
     </section>
   </main>
+
+  <script src="js/enquiry.js?v=3"></script>
 </body>
 </html>

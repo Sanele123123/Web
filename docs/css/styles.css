@@ -70,6 +70,20 @@ h1,h2,h3{font-family:var(--display);line-height:1.1;letter-spacing:-.02em}
 .contact-lead{font-size:1.25rem;color:#cbd5e1;max-width:30em;margin-bottom:32px}
 .contact-email{display:inline-block;margin-left:20px;font-weight:600;color:#fff}
 
+/* Enquiry form (inside the dark contact section) */
+.enquiry{margin-top:56px;max-width:560px}
+.enquiry h3{font-size:1.4rem;font-weight:800;margin-bottom:20px}
+.enq-field{margin-bottom:18px}
+.enq-field label{display:block;font-weight:600;margin-bottom:6px;color:#e2e8f0}
+.enq-field input,.enq-field textarea{display:block;width:100%;padding:14px;font:inherit;color:#fff;background:transparent;border:2px solid #4b5b6e;border-radius:6px}
+.enq-field input:focus,.enq-field textarea:focus{border-color:var(--signal)}
+.enq-trap{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+.enquiry .btn{cursor:pointer}
+.enquiry .btn:disabled{opacity:.6;cursor:wait;transform:none;box-shadow:none}
+.enq-message{margin-top:16px;font-weight:600;min-height:1.6em}
+.enq-message.is-ok{color:#86efac}.enq-message.is-error{color:#fca5a5}
+.enq-note{margin-top:8px;font-size:.9rem;color:#aab4c3}
+
 /* Log in link: quiet, so the WhatsApp button stays the main action */
 .nav-links a.nav-login{padding:6px 14px;border:1px solid var(--line);border-radius:6px;color:var(--ink)}
 .nav-links a.nav-login:hover{border-color:var(--ink)}
@@ -101,10 +115,13 @@ h1,h2,h3{font-family:var(--display);line-height:1.1;letter-spacing:-.02em}
 .quote-form .btn{grid-column:1/-1;justify-self:start;cursor:pointer}
 .quote-form .btn:disabled{opacity:.6;cursor:wait;transform:none;box-shadow:none}
 .table-wrap{overflow-x:auto;margin-top:16px}
-#quoteTable{width:100%;border-collapse:collapse;font-size:.95rem}
-#quoteTable th{text-align:left;font-weight:600;color:var(--steel);padding:10px 12px;border-bottom:2px solid var(--ink);white-space:nowrap}
-#quoteTable td{padding:12px;border-bottom:1px solid var(--line);vertical-align:middle}
-#quoteTable select{font:inherit;padding:6px 8px;border:1px solid var(--steel);border-radius:6px;background:var(--paper);color:var(--ink)}
+.data-table{width:100%;border-collapse:collapse;font-size:.95rem}
+.data-table th{text-align:left;font-weight:600;color:var(--steel);padding:10px 12px;border-bottom:2px solid var(--ink);white-space:nowrap}
+.data-table td{padding:12px;border-bottom:1px solid var(--line);vertical-align:top}
+.data-table td.msg{min-width:220px;max-width:340px;white-space:pre-wrap;overflow-wrap:anywhere}
+.data-table select{font:inherit;padding:6px 8px;border:1px solid var(--steel);border-radius:6px;background:var(--paper);color:var(--ink)}
+.leads{margin-top:56px}
+.leads h2 .count{font-size:1rem;font-weight:600;color:var(--steel)}
 
 /* Small screens */
 @media(max-width:760px){

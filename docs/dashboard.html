@@ -8,7 +8,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&family=Public+Sans:wght@400;600&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="css/styles.css?v=2" />
+  <link rel="stylesheet" href="css/styles.css?v=3" />
 </head>
 <body>
   <header class="navbar">
@@ -52,7 +52,7 @@
         <p class="auth-message" id="quoteMsg" role="alert"></p>
 
         <div class="table-wrap">
-          <table id="quoteTable">
+          <table id="quoteTable" class="data-table">
             <thead>
               <tr>
                 <th scope="col">Customer</th>
@@ -69,6 +69,27 @@
         </div>
         <p class="auth-help" id="quoteEmpty" hidden>No quotes yet. Add your first one above.</p>
       </section>
+
+      <section class="leads quotes" aria-labelledby="leadsTitle">
+        <h2 id="leadsTitle">Leads <span class="count" id="leadsCount"></span></h2>
+        <p class="auth-message" id="leadMsg" role="alert"></p>
+        <div class="table-wrap">
+          <table id="leadTable" class="data-table">
+            <thead>
+              <tr>
+                <th scope="col">Name</th>
+                <th scope="col">Contact</th>
+                <th scope="col">Message</th>
+                <th scope="col">Received</th>
+                <th scope="col">Status</th>
+                <th scope="col" id="colLeadBusiness" hidden>Business</th>
+              </tr>
+            </thead>
+            <tbody id="leadRows"></tbody>
+          </table>
+        </div>
+        <p class="auth-help" id="leadEmpty" hidden>No leads yet. Enquiries from your website will appear here.</p>
+      </section>
     </div>
     <div class="container auth-inner" id="loading">
       <p class="auth-lead">Loading...</p>
@@ -76,7 +97,7 @@
   </main>
 
   <script src="js/vendor/supabase.js"></script>
-  <script src="js/supabase-client.js?v=2"></script>
-  <script src="js/dashboard.js?v=2"></script>
+  <script src="js/supabase-client.js?v=3"></script>
+  <script src="js/dashboard.js?v=3"></script>
 </body>
 </html>
