@@ -90,6 +90,22 @@ h1,h2,h3{font-family:var(--display);line-height:1.1;letter-spacing:-.02em}
 .link-btn{background:none;border:0;padding:6px 0;font:inherit;font-size:.95rem;font-weight:600;color:var(--steel);cursor:pointer;border-bottom:2px solid transparent}
 .link-btn:hover{color:var(--ink);border-bottom-color:var(--signal)}
 
+/* Dashboard: quotes */
+[hidden]{display:none!important}
+.dash-wide{max-width:var(--max-width);margin-left:auto;margin-right:auto}
+.quotes h2{font-size:1.5rem;font-weight:800;margin:32px 0 20px}
+.quote-form{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;align-items:end;margin-bottom:12px;padding:20px;background:var(--tint);border-radius:8px}
+.quote-form .field label{display:block;font-weight:600;font-size:.95rem;margin-bottom:6px}
+.quote-form input{display:block;width:100%;padding:12px;font:inherit;border:2px solid var(--line);border-radius:6px;background:var(--paper);color:var(--ink)}
+.quote-form input:focus{border-color:var(--ink)}
+.quote-form .btn{grid-column:1/-1;justify-self:start;cursor:pointer}
+.quote-form .btn:disabled{opacity:.6;cursor:wait;transform:none;box-shadow:none}
+.table-wrap{overflow-x:auto;margin-top:16px}
+#quoteTable{width:100%;border-collapse:collapse;font-size:.95rem}
+#quoteTable th{text-align:left;font-weight:600;color:var(--steel);padding:10px 12px;border-bottom:2px solid var(--ink);white-space:nowrap}
+#quoteTable td{padding:12px;border-bottom:1px solid var(--line);vertical-align:middle}
+#quoteTable select{font:inherit;padding:6px 8px;border:1px solid var(--steel);border-radius:6px;background:var(--paper);color:var(--ink)}
+
 /* Small screens */
 @media(max-width:760px){
   .hero{padding:64px 0 56px}
@@ -99,6 +115,8 @@ h1,h2,h3{font-family:var(--display);line-height:1.1;letter-spacing:-.02em}
   .hero .btn,.contact-actions .btn{display:block;text-align:center}
   .contact-email{display:block;margin:20px 0 0}
   .nav-links{gap:18px}
+  .quote-form{grid-template-columns:minmax(0,1fr)}
+  .quote-form .btn{justify-self:stretch}
 }
 @media(prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}
