@@ -105,5 +105,99 @@ Deno.serve(async (req: Request) => {
   });
   if (saved.error) return reply(500, { error: "Something went wrong." }, origin);
 
+  // Tell the owner. This runs after the lead is saved and in the background, so a slow or
+  // broken alert can never lose a lead or make the visitor wait.
+  const alerting = sendAlerts({ name, contact, message }).catch((e) =>
+    console.error("alerts failed:", String(e))
+  );
+  // @ts-ignore: EdgeRuntime exists on Supabase, not in local test runners
+  if (typeof EdgeRuntime !== "undefined") EdgeRuntime.waitUntil(alerting);
+
   return reply(201, { ok: true }, origin);
 });
+
+/* ---------- New-lead alerts ---------- */
+// Each channel switches on only when its settings exist, so either can be off.
+// The settings are Supabase secrets, never written in code.
+
+type Lead = { name: string; contact: string; message: string };
+
+// Visitor text goes into an email subject and a WhatsApp field: strip line breaks and
+// control characters so it cannot add headers or break the layout.
+function oneLine(text: string, max: number): string {
+  // Replace every control character and line/paragraph separator with a space.
+  let flat = "";
+  for (const ch of text) {
+    const c = ch.codePointAt(0)!;
+    flat += c < 32 || c === 127 || c === 0x2028 || c === 0x2029 ? " " : ch;
+  }
+  flat = flat.replace(/ {2,}/g, " ").trim();
+  return flat.length > max ? flat.slice(0, max - 1) + "…" : flat;
+}
+
+async function sendAlerts(lead: Lead) {
+  const results = await Promise.allSettled([sendEmailAlert(lead), sendWhatsAppAlert(lead)]);
+  results.forEach((r, i) => {
+    if (r.status === "rejected") console.error((i === 0 ? "email" : "whatsapp") + " alert failed:", String(r.reason));
+  });
+}
+
+async function sendEmailAlert(lead: Lead) {
+  const key = Deno.env.get("RESEND_API_KEY");
+  const to = Deno.env.get("ALERT_EMAIL_TO");
+  if (!key || !to) return; // email alerts not set up
+  const from = Deno.env.get("ALERT_EMAIL_FROM") ?? "Website alerts <onboarding@resend.dev>";
+
+  const res = await fetch("https://api.resend.com/emails", {
+    method: "POST",
+    headers: { Authorization: "Bearer " + key, "Content-Type": "application/json" },
+    body: JSON.stringify({
+      from,
+      to: [to],
+      subject: "New enquiry from " + oneLine(lead.name, 60),
+      // Plain text on purpose: nothing a visitor types can be treated as markup.
+      text:
+        "Someone filled in the form on your website.\n\n" +
+        "Name: " + lead.name + "\n" +
+        "Contact: " + lead.contact + "\n\n" +
+        lead.message + "\n\n" +
+        "Open your dashboard to follow up: https://sanele123123.github.io/Web/dashboard.html",
+    }),
+    signal: AbortSignal.timeout(8000),
+  });
+  if (!res.ok) throw new Error("Resend answered " + res.status);
+}
+
+async function sendWhatsAppAlert(lead: Lead) {
+  const token = Deno.env.get("WHATSAPP_TOKEN");
+  const phoneId = Deno.env.get("WHATSAPP_PHONE_NUMBER_ID");
+  const to = Deno.env.get("ALERT_WHATSAPP_TO"); // digits with country code, e.g. 27821234567
+  if (!token || !phoneId || !to) return; // WhatsApp alerts not set up
+  const template = Deno.env.get("WHATSAPP_TEMPLATE") ?? "new_lead_alert";
+
+  // WhatsApp only lets a business start a chat with an approved template, so the alert is
+  // a template with three blanks: name, contact, message.
+  const res = await fetch("https://graph.facebook.com/v21.0/" + encodeURIComponent(phoneId) + "/messages", {
+    method: "POST",
+    headers: { Authorization: "Bearer " + token, "Content-Type": "application/json" },
+    body: JSON.stringify({
+      messaging_product: "whatsapp",
+      to: to.replace(/\D/g, ""),
+      type: "template",
+      template: {
+        name: template,
+        language: { code: "en" },
+        components: [{
+          type: "body",
+          parameters: [
+            { type: "text", text: oneLine(lead.name, 60) },
+            { type: "text", text: oneLine(lead.contact, 80) },
+            { type: "text", text: oneLine(lead.message, 300) },
+          ],
+        }],
+      },
+    }),
+    signal: AbortSignal.timeout(8000),
+  });
+  if (!res.ok) throw new Error("WhatsApp answered " + res.status);
+}

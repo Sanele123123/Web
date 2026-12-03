@@ -16,3 +16,15 @@ To run locally, serve the `docs` folder with any static server, for example `pyt
 ## Enquiry form
 
 The contact form on `index.html` posts to a Supabase Edge Function (source in `supabase/functions/enquiry/index.ts`). The function checks the submission, rejects spam, limits website leads to 20 per hour, and saves the lead. The `leads` table is not open to the public. To change the function, edit that file and redeploy it in Supabase.
+
+## New-lead alerts (email and WhatsApp)
+
+The `enquiry` function can tell the owner when a website enquiry arrives. Each channel
+switches on only when its secrets exist (Supabase dashboard > Edge Functions > Secrets):
+
+- Email (Resend): `RESEND_API_KEY`, `ALERT_EMAIL_TO`, optional `ALERT_EMAIL_FROM`
+- WhatsApp (Meta Cloud API): `WHATSAPP_TOKEN`, `WHATSAPP_PHONE_NUMBER_ID`, `ALERT_WHATSAPP_TO`,
+  optional `WHATSAPP_TEMPLATE` (default `new_lead_alert`, English, body with three
+  variables: name, contact, message)
+
+Alerts run after the lead is saved, so a failing channel never loses a lead.
