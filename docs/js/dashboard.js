@@ -280,5 +280,6 @@ db.auth.getSession().then(function (result) {
       loadQuotes();
       loadLeads();
       initNumbers({ isOwner: state.isOwner, businessId: state.businessId });
+      initClients({ isOwner: state.isOwner });
     });
 });

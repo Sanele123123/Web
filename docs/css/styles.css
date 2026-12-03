@@ -160,6 +160,16 @@ h1,h2,h3{font-family:var(--display);line-height:1.1;letter-spacing:-.02em}
 .viz-tip-key{width:12px;height:3px;border-radius:2px}
 .viz-tip-key.profit{background:var(--text-secondary)}
 
+/* Dashboard: clients and account */
+.clients,.account{margin-top:56px}
+.account .auth-form{max-width:460px}
+.cred-box{margin:20px 0;padding:20px;background:var(--tint);border:2px solid var(--ink);border-radius:8px}
+.cred-box h3{font-size:1.15rem;font-weight:800;margin-bottom:6px}
+.cred-box p{color:var(--steel);margin-bottom:12px}
+.cred-box textarea{display:block;width:100%;padding:12px;font:inherit;line-height:1.5;border:2px solid var(--line);border-radius:6px;background:var(--paper);color:var(--ink);resize:vertical}
+.cred-actions{display:flex;flex-wrap:wrap;align-items:center;gap:16px;margin-top:14px}
+.cred-actions .btn{cursor:pointer}
+
 /* Small screens */
 @media(max-width:760px){
   .hero{padding:64px 0 56px}

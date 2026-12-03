@@ -308,9 +308,13 @@
     if (!state.isOwner) return start();
 
     // The owner can look at any business, and chooses which one here.
-    db.from("businesses").select("id, name").order("name").then(function (res) {
-      var list = res.data || [];
-      var select = $("nBusiness");
+    var select = $("nBusiness");
+
+    function fetchBusinesses() {
+      return db.from("businesses").select("id, name").order("name").then(function (res) { return res.data || []; });
+    }
+    function fillBusinesses(list) {
+      select.replaceChildren();
       list.forEach(function (b) {
         var option = document.createElement("option");
         option.value = b.id;
@@ -318,14 +322,20 @@
         if (b.id === state.businessId) option.selected = true;
         select.appendChild(option);
       });
+      $("nBusinessRow").hidden = list.length < 2;
+    }
+
+    fetchBusinesses().then(function (list) {
       if (!state.businessId && list.length) state.businessId = list[0].id;
-      if (list.length > 1) $("nBusinessRow").hidden = false;
+      fillBusinesses(list);
       select.addEventListener("change", function () {
         state.businessId = select.value;
         showMessage("", false);
         $("numbersForm").reset();
         load();
       });
+      // A new client was created: add their business to the picker, keeping the current choice.
+      document.addEventListener("businesses-changed", function () { fetchBusinesses().then(fillBusinesses); });
       start();
     });
   };
