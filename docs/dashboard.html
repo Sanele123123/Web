@@ -8,7 +8,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&family=Public+Sans:wght@400;600&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="css/styles.css?v=5" />
+  <link rel="stylesheet" href="css/styles.css?v=6" />
 </head>
 <body>
   <header class="navbar">
@@ -31,6 +31,10 @@
         <h2 id="quotesTitle">Quotes</h2>
 
         <form id="quoteForm" class="quote-form" hidden novalidate>
+          <div class="field" id="qBusinessRow" hidden>
+            <label for="qBusiness">Business</label>
+            <select id="qBusiness"></select>
+          </div>
           <div class="field">
             <label for="qCustomer">Customer</label>
             <input type="text" id="qCustomer" autocomplete="off" required />
@@ -72,6 +76,26 @@
 
       <section class="leads quotes" aria-labelledby="leadsTitle">
         <h2 id="leadsTitle">Leads <span class="count" id="leadsCount"></span></h2>
+
+        <form id="leadForm" class="quote-form" hidden novalidate>
+          <div class="field" id="lBusinessRow" hidden>
+            <label for="lBusiness">Business</label>
+            <select id="lBusiness"></select>
+          </div>
+          <div class="field">
+            <label for="lName">Name</label>
+            <input type="text" id="lName" maxlength="100" autocomplete="off" required />
+          </div>
+          <div class="field">
+            <label for="lContact">Phone or email</label>
+            <input type="text" id="lContact" maxlength="150" autocomplete="off" required />
+          </div>
+          <div class="field">
+            <label for="lMessage">What do they need? (optional)</label>
+            <input type="text" id="lMessage" maxlength="1000" autocomplete="off" />
+          </div>
+          <button type="submit" class="btn" id="leadBtn">Add lead</button>
+        </form>
         <p class="auth-message" id="leadMsg" role="alert"></p>
         <div class="table-wrap">
           <table id="leadTable" class="data-table">
@@ -88,7 +112,7 @@
             <tbody id="leadRows"></tbody>
           </table>
         </div>
-        <p class="auth-help" id="leadEmpty" hidden>No leads yet. Enquiries from your website will appear here.</p>
+        <p class="auth-help" id="leadEmpty" hidden>No leads yet. Website enquiries and leads you add will appear here.</p>
       </section>
 
       <section class="numbers quotes" aria-labelledby="numbersTitle">
@@ -222,10 +246,10 @@
   </main>
 
   <script src="js/vendor/supabase.js"></script>
-  <script src="js/supabase-client.js?v=5"></script>
-  <script src="js/numbers.js?v=5"></script>
-  <script src="js/clients.js?v=5"></script>
-  <script src="js/account.js?v=5"></script>
-  <script src="js/dashboard.js?v=5"></script>
+  <script src="js/supabase-client.js?v=6"></script>
+  <script src="js/numbers.js?v=6"></script>
+  <script src="js/clients.js?v=6"></script>
+  <script src="js/account.js?v=6"></script>
+  <script src="js/dashboard.js?v=6"></script>
 </body>
 </html>

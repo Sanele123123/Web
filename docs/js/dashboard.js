@@ -81,6 +81,43 @@ function statusSelect(options, current, label, onChange) {
   return select;
 }
 
+/* ---------- Business picker (owner only) ---------- */
+
+// The owner can add quotes and leads for any client's business. Clients never see a picker:
+// their business is fixed, and the database refuses anything for another business anyway.
+var PICKERS = [["qBusiness", "qBusinessRow"], ["lBusiness", "lBusinessRow"]];
+
+function fillBusinessPickers(list) {
+  PICKERS.forEach(function (pair) {
+    var select = document.getElementById(pair[0]);
+    var wanted = select.value || state.businessId; // keep the current choice when the list refreshes
+    select.replaceChildren();
+    list.forEach(function (b) {
+      var option = document.createElement("option");
+      option.value = b.id;
+      option.textContent = b.name;
+      if (b.id === wanted) option.selected = true;
+      select.appendChild(option);
+    });
+    document.getElementById(pair[1]).hidden = list.length < 2;
+  });
+}
+
+function loadBusinessPickers() {
+  return db
+    .from("businesses")
+    .select("id, name")
+    .order("name")
+    .then(function (res) {
+      fillBusinessPickers(res.data || []);
+    });
+}
+
+function chosenBusiness(selectId) {
+  var select = document.getElementById(selectId);
+  return state.isOwner && select.value ? select.value : state.businessId;
+}
+
 /* ---------- Quotes ---------- */
 
 function renderQuotes(quotes) {
@@ -164,7 +201,7 @@ quoteForm.addEventListener("submit", function (event) {
   quoteBtn.disabled = true;
   db.from("quotes")
     .insert({
-      business_id: state.businessId,
+      business_id: chosenBusiness("qBusiness"),
       customer_name: customer,
       description: description || null,
       amount: amount,
@@ -239,6 +276,48 @@ function changeLeadStatus(lead, select) {
     });
 }
 
+var leadForm = document.getElementById("leadForm");
+var leadBtn = document.getElementById("leadBtn");
+
+function leadMessage(text, ok) {
+  leadMsg.textContent = text;
+  leadMsg.className = "auth-message" + (ok ? " is-ok" : "");
+}
+
+leadForm.addEventListener("submit", function (event) {
+  event.preventDefault();
+  leadMessage("", false);
+
+  var name = document.getElementById("lName").value.trim();
+  var contact = document.getElementById("lContact").value.trim();
+  var message = document.getElementById("lMessage").value.trim();
+
+  if (!name) return leadMessage("Enter the person's name.", false);
+  if (!contact) return leadMessage("Enter a phone number or email so you can reach them.", false);
+
+  leadBtn.disabled = true;
+  db.from("leads")
+    .insert({
+      business_id: chosenBusiness("lBusiness"),
+      name: name,
+      contact: contact,
+      message: message || null,
+      source: "manual"
+    })
+    .then(function (res) {
+      leadBtn.disabled = false;
+      if (res.error) {
+        leadMessage("Could not save the lead. Please try again.", false);
+        return;
+      }
+      document.getElementById("lName").value = "";
+      document.getElementById("lContact").value = "";
+      document.getElementById("lMessage").value = "";
+      leadMessage("Lead added.", true);
+      loadLeads();
+    });
+});
+
 /* ---------- Page start ---------- */
 
 document.getElementById("logoutBtn").addEventListener("click", function () {
@@ -271,6 +350,12 @@ db.auth.getSession().then(function (result) {
       if (state.businessId) {
         document.getElementById("qSent").value = todayISO();
         quoteForm.hidden = false;
+        leadForm.hidden = false;
+        if (state.isOwner) {
+          loadBusinessPickers();
+          // A new client was created: add their business to the pickers.
+          document.addEventListener("businesses-changed", loadBusinessPickers);
+        }
       } else {
         quoteMsg.textContent = "Your account is not linked to a business yet. Ask Sanele to link it.";
       }
