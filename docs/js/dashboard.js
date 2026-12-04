@@ -286,8 +286,36 @@ function renderLeads(leads) {
     );
     tr.appendChild(statusCell);
     if (state.isOwner) tr.appendChild(cell(l.businesses ? l.businesses.name : ""));
+    var actionCell = document.createElement("td");
+    var del = document.createElement("button");
+    del.type = "button";
+    del.className = "link-btn";
+    del.textContent = "Delete";
+    del.setAttribute("aria-label", "Delete the lead from " + l.name);
+    del.addEventListener("click", function () { deleteLead(l, del); });
+    actionCell.appendChild(del);
+    tr.appendChild(actionCell);
     leadRows.appendChild(tr);
   });
+}
+
+function deleteLead(lead, button) {
+  if (!window.confirm("Delete the lead from " + lead.name + "? This cannot be undone.")) return;
+  leadMessage("", false);
+  button.disabled = true;
+  // .select() returns the rows really deleted, so a refusal by the database is not shown as success.
+  db.from("leads")
+    .delete()
+    .eq("id", lead.id)
+    .select("id")
+    .then(function (res) {
+      button.disabled = false;
+      if (res.error || !res.data || res.data.length === 0) {
+        leadMessage("Could not delete the lead. Please try again.", false);
+        return;
+      }
+      loadLeads();
+    });
 }
 
 function loadLeads() {
