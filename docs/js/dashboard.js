@@ -167,13 +167,15 @@ function renderQuotes(quotes) {
   });
 }
 
+// "Delete" moves a quote to the bin (it only gets a deleted date). A daily job in the
+// database removes bin items after 7 days.
 function deleteQuote(quote, button) {
-  if (!window.confirm("Delete the quote for " + quote.customer_name + "? This cannot be undone.")) return;
+  if (!window.confirm("Move the quote for " + quote.customer_name + " to the bin? You can restore it for 7 days.")) return;
   quoteMsg.textContent = "";
   button.disabled = true;
-  // .select() returns the rows that were really deleted, so a refusal by the database is not mistaken for success.
+  // .select() returns the rows that really changed, so a refusal by the database is not mistaken for success.
   db.from("quotes")
-    .delete()
+    .update({ deleted_at: new Date().toISOString() })
     .eq("id", quote.id)
     .select("id")
     .then(function (res) {
@@ -183,6 +185,7 @@ function deleteQuote(quote, button) {
         return;
       }
       loadQuotes();
+      loadBin();
     });
 }
 
@@ -190,6 +193,7 @@ function loadQuotes() {
   return db
     .from("quotes")
     .select("id, customer_name, description, amount, sent_on, status, businesses(name)")
+    .is("deleted_at", null)
     .order("sent_on", { ascending: false })
     .order("created_at", { ascending: false })
     .then(function (res) {
@@ -300,12 +304,12 @@ function renderLeads(leads) {
 }
 
 function deleteLead(lead, button) {
-  if (!window.confirm("Delete the lead from " + lead.name + "? This cannot be undone.")) return;
+  if (!window.confirm("Move the lead from " + lead.name + " to the bin? You can restore it for 7 days.")) return;
   leadMessage("", false);
   button.disabled = true;
-  // .select() returns the rows really deleted, so a refusal by the database is not shown as success.
+  // .select() returns the rows that really changed, so a refusal by the database is not shown as success.
   db.from("leads")
-    .delete()
+    .update({ deleted_at: new Date().toISOString() })
     .eq("id", lead.id)
     .select("id")
     .then(function (res) {
@@ -315,6 +319,113 @@ function deleteLead(lead, button) {
         return;
       }
       loadLeads();
+      loadBin();
+    });
+}
+
+/* ---------- Bin ---------- */
+
+var BIN_DAYS = 7;
+var binMsg = document.getElementById("binMsg");
+
+function binDaysLeft(deletedAt) {
+  var ms = new Date(deletedAt).getTime() + BIN_DAYS * 86400000 - Date.now();
+  var days = Math.max(0, Math.ceil(ms / 86400000));
+  return days === 0 ? "Today" : days === 1 ? "1 day" : days + " days";
+}
+
+function binButton(text, label, onClick) {
+  var b = document.createElement("button");
+  b.type = "button";
+  b.className = "link-btn";
+  b.textContent = text;
+  b.setAttribute("aria-label", label);
+  b.addEventListener("click", function () { onClick(b); });
+  return b;
+}
+
+function renderBin(items) {
+  var body = document.getElementById("binRows");
+  body.replaceChildren();
+  document.getElementById("binEmpty").hidden = items.length > 0;
+  document.getElementById("binTable").parentNode.hidden = items.length === 0;
+  document.getElementById("binCount").textContent = items.length ? "(" + items.length + ")" : "";
+
+  items.forEach(function (item) {
+    var tr = document.createElement("tr");
+    var business = state.isOwner && item.businesses ? " (" + item.businesses.name + ")" : "";
+    tr.appendChild(cell(item.table === "quotes" ? "Quote" : "Lead"));
+    tr.appendChild(cell(item.label + business));
+    tr.appendChild(cell(localDate(new Date(item.deleted_at))));
+    tr.appendChild(cell(binDaysLeft(item.deleted_at)));
+    var actions = document.createElement("td");
+    var row = document.createElement("div");
+    row.className = "row-actions";
+    row.appendChild(binButton("Restore", "Restore " + item.label, function (b) { restoreItem(item, b); }));
+    row.appendChild(binButton("Delete forever", "Delete " + item.label + " forever", function (b) { deleteForever(item, b); }));
+    actions.appendChild(row);
+    tr.appendChild(actions);
+    body.appendChild(tr);
+  });
+}
+
+function loadBin() {
+  var quotes = db
+    .from("quotes")
+    .select("id, customer_name, deleted_at, businesses(name)")
+    .not("deleted_at", "is", null);
+  var leads = db
+    .from("leads")
+    .select("id, name, deleted_at, businesses(name)")
+    .not("deleted_at", "is", null);
+  return Promise.all([quotes, leads]).then(function (results) {
+    if (results[0].error || results[1].error) {
+      binMsg.textContent = "Could not load the bin. Please refresh the page.";
+      return;
+    }
+    var items = results[0].data
+      .map(function (q) { return { table: "quotes", id: q.id, label: q.customer_name, deleted_at: q.deleted_at, businesses: q.businesses }; })
+      .concat(results[1].data.map(function (l) { return { table: "leads", id: l.id, label: l.name, deleted_at: l.deleted_at, businesses: l.businesses }; }));
+    items.sort(function (a, b) { return new Date(b.deleted_at) - new Date(a.deleted_at); });
+    renderBin(items);
+  });
+}
+
+function restoreItem(item, button) {
+  binMsg.textContent = "";
+  button.disabled = true;
+  db.from(item.table)
+    .update({ deleted_at: null })
+    .eq("id", item.id)
+    .select("id")
+    .then(function (res) {
+      button.disabled = false;
+      if (res.error || !res.data || res.data.length === 0) {
+        binMsg.textContent = "Could not restore it. Please try again.";
+        return;
+      }
+      loadBin();
+      loadQuotes();
+      loadLeads();
+    });
+}
+
+function deleteForever(item, button) {
+  if (!window.confirm("Delete " + item.label + " for good? This cannot be undone.")) return;
+  binMsg.textContent = "";
+  button.disabled = true;
+  db.from(item.table)
+    .delete()
+    .eq("id", item.id)
+    .not("deleted_at", "is", null) // only ever removes something that is in the bin
+    .select("id")
+    .then(function (res) {
+      button.disabled = false;
+      if (res.error || !res.data || res.data.length === 0) {
+        binMsg.textContent = "Could not delete it. Please try again.";
+        return;
+      }
+      loadBin();
     });
 }
 
@@ -322,6 +433,7 @@ function loadLeads() {
   return db
     .from("leads")
     .select("id, name, contact, message, status, created_at, businesses(name)")
+    .is("deleted_at", null)
     .order("created_at", { ascending: false })
     .then(function (res) {
       if (res.error) {
@@ -432,6 +544,7 @@ db.auth.getSession().then(function (result) {
             loadBusinessPickers();
             loadQuotes();
             loadLeads();
+            loadBin();
           });
         }
       } else {
@@ -442,6 +555,7 @@ db.auth.getSession().then(function (result) {
       document.getElementById("dash").hidden = false;
       loadQuotes();
       loadLeads();
+      loadBin();
       initNumbers({ isOwner: state.isOwner, businessId: state.businessId });
       initClients({ isOwner: state.isOwner });
     });

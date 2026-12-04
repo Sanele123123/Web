@@ -8,7 +8,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&family=Public+Sans:wght@400;600&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="css/styles.css?v=10" />
+  <link rel="stylesheet" href="css/styles.css?v=11" />
 </head>
 <body>
   <header class="navbar">
@@ -231,6 +231,27 @@
         <p class="auth-help" id="clientEmpty" hidden>No clients yet. Create your first one above.</p>
       </section>
 
+      <section class="bin quotes" aria-labelledby="binTitle">
+        <h2 id="binTitle">Bin <span class="count" id="binCount"></span></h2>
+        <p class="auth-help">Deleted quotes and leads stay here for 7 days, then they are removed for good.</p>
+        <p class="auth-message" id="binMsg" role="alert"></p>
+        <div class="table-wrap" hidden>
+          <table id="binTable" class="data-table">
+            <thead>
+              <tr>
+                <th scope="col">Type</th>
+                <th scope="col">Item</th>
+                <th scope="col">Deleted</th>
+                <th scope="col">Removed in</th>
+                <th scope="col"><span class="sr-only">Actions</span></th>
+              </tr>
+            </thead>
+            <tbody id="binRows"></tbody>
+          </table>
+        </div>
+        <p class="auth-help" id="binEmpty" hidden>The bin is empty.</p>
+      </section>
+
       <section class="account quotes" aria-labelledby="accountTitle">
         <h2 id="accountTitle">Change password</h2>
         <form id="passwordForm" class="auth-form" novalidate>
@@ -250,11 +271,11 @@
   </main>
 
   <script src="js/vendor/supabase.js"></script>
-  <script src="js/supabase-client.js?v=10"></script>
-  <script src="js/numbers.js?v=10"></script>
-  <script src="js/clients.js?v=10"></script>
-  <script src="js/show-password.js?v=10"></script>
-  <script src="js/account.js?v=10"></script>
-  <script src="js/dashboard.js?v=10"></script>
+  <script src="js/supabase-client.js?v=11"></script>
+  <script src="js/numbers.js?v=11"></script>
+  <script src="js/clients.js?v=11"></script>
+  <script src="js/show-password.js?v=11"></script>
+  <script src="js/account.js?v=11"></script>
+  <script src="js/dashboard.js?v=11"></script>
 </body>
 </html>
