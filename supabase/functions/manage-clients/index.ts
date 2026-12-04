@@ -129,5 +129,70 @@ Deno.serve(async (req: Request) => {
     return reply(200, { ok: true, email: target.data.email, temporaryPassword: password }, origin);
   }
 
+  // Switch a client off (keeps their data, blocks their login) or back on.
+  if (body.action === "set_active") {
+    const userId = clean(body.userId, 60);
+    if (!userId || typeof body.active !== "boolean") return reply(422, { error: "Choose a client." }, origin);
+    const active = body.active;
+
+    const target = await admin.from("profiles").select("role").eq("id", userId).maybeSingle();
+    if (target.error || !target.data) return reply(404, { error: "Client not found." }, origin);
+    if (target.data.role !== "client") return reply(403, { error: "Only clients can be switched on or off." }, origin);
+
+    // Two layers: the database flag cuts off their data at once (the database rules read it),
+    // and the login ban stops them signing in or refreshing a session.
+    // Switching off: flag first, so a failure leaves them cut off, not half-on.
+    // Switching on: lift the ban first, so a failure leaves them still cut off.
+    const flag = () => admin.from("profiles").update({ active }).eq("id", userId);
+    const ban = () => admin.auth.admin.updateUserById(userId, { ban_duration: active ? "none" : "876000h" });
+    if (active) {
+      const b = await ban();
+      if (b.error) return reply(500, { error: "Something went wrong." }, origin);
+      const f = await flag();
+      if (f.error) return reply(500, { error: "Something went wrong." }, origin);
+    } else {
+      const f = await flag();
+      if (f.error) return reply(500, { error: "Something went wrong." }, origin);
+      const b = await ban();
+      if (b.error) return reply(500, { error: "Switched off their data, but the login ban failed. Try again." }, origin);
+    }
+    return reply(200, { ok: true, active }, origin);
+  }
+
+  // Delete a client for good: their login, their business, and all its quotes, leads and numbers.
+  if (body.action === "delete_client") {
+    const userId = clean(body.userId, 60);
+    const confirmName = clean(body.confirmName, 150);
+    if (!userId) return reply(422, { error: "Choose a client." }, origin);
+
+    const target = await admin
+      .from("profiles")
+      .select("role, email, business_id, businesses(name)")
+      .eq("id", userId)
+      .maybeSingle();
+    if (target.error || !target.data) return reply(404, { error: "Client not found." }, origin);
+    if (target.data.role !== "client") return reply(403, { error: "Only clients can be deleted here." }, origin);
+
+    // The caller must type the business name (or the email, if the business is already gone).
+    // Checked here as well as in the page, so a stray request cannot delete anything.
+    // deno-lint-ignore no-explicit-any
+    const businessName: string | null = (target.data as any).businesses?.name ?? null;
+    const expected = (businessName ?? target.data.email ?? "").trim().toLowerCase();
+    if (!expected || confirmName.toLowerCase() !== expected) {
+      return reply(422, { error: "The name you typed does not match." }, origin);
+    }
+
+    // Business first (its quotes, leads and numbers go with it), then the login.
+    // If the second step fails, the client is left with a login and no business: harmless, and a retry finishes the job.
+    if (target.data.business_id) {
+      const removed = await admin.from("businesses").delete().eq("id", target.data.business_id);
+      if (removed.error) return reply(500, { error: "Something went wrong." }, origin);
+    }
+    const gone = await admin.auth.admin.deleteUser(userId);
+    if (gone.error) return reply(500, { error: "The business was deleted but the login was not. Try deleting again." }, origin);
+
+    return reply(200, { ok: true }, origin);
+  }
+
   return reply(400, { error: "Unknown request." }, origin);
 });

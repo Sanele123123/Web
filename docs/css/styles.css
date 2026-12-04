@@ -186,3 +186,6 @@ h1,h2,h3{font-family:var(--display);line-height:1.1;letter-spacing:-.02em}
   html{scroll-behavior:auto}
   .btn{transition:none}.btn:hover{transform:none}
 }
+
+/* Several small actions in one table cell (clients list) */
+.row-actions{display:flex;flex-wrap:wrap;gap:4px 16px}

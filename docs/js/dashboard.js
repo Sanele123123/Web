@@ -31,6 +31,22 @@ function goToLogin() {
   window.location.replace("login.html");
 }
 
+// Log out and also clear the saved login on this device even if the sign-out request fails.
+// Otherwise the login page would see the saved session and send the person straight back here.
+function forceLogout() {
+  return db.auth
+    .signOut()
+    .catch(function () {})
+    .then(function () {
+      try {
+        Object.keys(localStorage).forEach(function (key) {
+          if (key.indexOf("sb-") === 0) localStorage.removeItem(key);
+        });
+      } catch (e) { /* storage unavailable: nothing saved to clear */ }
+      goToLogin();
+    });
+}
+
 // All text goes in with textContent, so nothing a visitor types can run as code.
 function cell(text, className) {
   var td = document.createElement("td");
@@ -138,8 +154,36 @@ function renderQuotes(quotes) {
     );
     tr.appendChild(statusCell);
     if (state.isOwner) tr.appendChild(cell(q.businesses ? q.businesses.name : ""));
+    var actionCell = document.createElement("td");
+    var del = document.createElement("button");
+    del.type = "button";
+    del.className = "link-btn";
+    del.textContent = "Delete";
+    del.setAttribute("aria-label", "Delete the quote for " + q.customer_name);
+    del.addEventListener("click", function () { deleteQuote(q, del); });
+    actionCell.appendChild(del);
+    tr.appendChild(actionCell);
     quoteRows.appendChild(tr);
   });
+}
+
+function deleteQuote(quote, button) {
+  if (!window.confirm("Delete the quote for " + quote.customer_name + "? This cannot be undone.")) return;
+  quoteMsg.textContent = "";
+  button.disabled = true;
+  // .select() returns the rows that were really deleted, so a refusal by the database is not mistaken for success.
+  db.from("quotes")
+    .delete()
+    .eq("id", quote.id)
+    .select("id")
+    .then(function (res) {
+      button.disabled = false;
+      if (res.error || !res.data || res.data.length === 0) {
+        quoteMsg.textContent = "Could not delete the quote. Please try again.";
+        return;
+      }
+      loadQuotes();
+    });
 }
 
 function loadQuotes() {
@@ -329,11 +373,13 @@ db.auth.getSession().then(function (result) {
   if (!session) return goToLogin();
 
   db.from("profiles")
-    .select("full_name, role, business_id, businesses(name)")
+    .select("full_name, role, business_id, active, businesses(name)")
     .eq("id", session.user.id)
     .single()
     .then(function (res) {
       var profile = res.data;
+      // A switched-off client is logged out. (The database already refuses them any data.)
+      if (profile && profile.active === false) return forceLogout();
       var name = (profile && profile.full_name) || session.user.email;
       var role = profile && profile.role === "owner" ? "Owner" : "Client";
       var business = profile && profile.businesses ? profile.businesses.name : null;
@@ -353,8 +399,12 @@ db.auth.getSession().then(function (result) {
         leadForm.hidden = false;
         if (state.isOwner) {
           loadBusinessPickers();
-          // A new client was created: add their business to the pickers.
-          document.addEventListener("businesses-changed", loadBusinessPickers);
+          // A client was created or deleted: refresh the pickers and the lists.
+          document.addEventListener("businesses-changed", function () {
+            loadBusinessPickers();
+            loadQuotes();
+            loadLeads();
+          });
         }
       } else {
         quoteMsg.textContent = "Your account is not linked to a business yet. Ask Sanele to link it.";

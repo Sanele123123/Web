@@ -93,14 +93,28 @@
         td.textContent = text || "";
         tr.appendChild(td);
       });
+      var status = document.createElement("td");
+      status.textContent = c.active === false ? "Switched off" : "Active";
+      tr.appendChild(status);
+
       var action = document.createElement("td");
-      var reset = document.createElement("button");
-      reset.type = "button";
-      reset.className = "link-btn";
-      reset.textContent = "Reset password";
-      reset.setAttribute("aria-label", "Reset password for " + (c.full_name || c.email));
-      reset.addEventListener("click", function () { resetPassword(c, reset); });
-      action.appendChild(reset);
+      var row = document.createElement("div");
+      row.className = "row-actions";
+      var who = c.full_name || c.email;
+      [
+        ["Reset password", "Reset password for " + who, function (b) { resetPassword(c, b); }],
+        [c.active === false ? "Switch on" : "Switch off", (c.active === false ? "Switch on " : "Switch off ") + who, function (b) { setActive(c, b); }],
+        ["Delete", "Delete " + who, function (b) { deleteClient(c, b); }]
+      ].forEach(function (item) {
+        var button = document.createElement("button");
+        button.type = "button";
+        button.className = "link-btn";
+        button.textContent = item[0];
+        button.setAttribute("aria-label", item[1]);
+        button.addEventListener("click", function () { item[2](button); });
+        row.appendChild(button);
+      });
+      action.appendChild(row);
       tr.appendChild(action);
       body.appendChild(tr);
     });
@@ -109,7 +123,7 @@
   function loadClients() {
     return db
       .from("profiles")
-      .select("id, full_name, email, businesses(name)")
+      .select("id, full_name, email, active, businesses(name)")
       .eq("role", "client")
       .order("created_at", { ascending: false })
       .then(function (res) {
@@ -133,6 +147,53 @@
         return;
       }
       showCredentials("New password for " + who, client.full_name || "there", result.data.email, result.data.temporaryPassword);
+    });
+  }
+
+  // Switching off keeps everything but stops the client logging in or seeing their data.
+  function setActive(client, button) {
+    var turnOn = client.active === false;
+    var who = client.full_name || client.email;
+    var question = turnOn
+      ? "Switch " + who + " back on? They will be able to log in again."
+      : "Switch off " + who + "? They will be logged out and cannot log in. Their data is kept and you can switch them back on.";
+    if (!window.confirm(question)) return;
+    showMessage("", false);
+    button.disabled = true;
+    callFunction({ action: "set_active", userId: client.id, active: turnOn }).then(function (result) {
+      button.disabled = false;
+      if (!result.ok) {
+        showMessage(result.data.error || "Could not change this client. Please try again.", false);
+        loadClients();
+        return;
+      }
+      showMessage(who + (turnOn ? " is switched on." : " is switched off."), true);
+      loadClients();
+    });
+  }
+
+  // Deleting cannot be undone, so the business name has to be typed in. The server checks it too.
+  function deleteClient(client, button) {
+    var who = client.full_name || client.email;
+    var label = client.businesses ? client.businesses.name : client.email;
+    var typed = window.prompt(
+      "This permanently deletes " + who + "'s login and the business " + label +
+      ", with all its quotes, leads and numbers. It cannot be undone.\n\nTo continue, type: " + label
+    );
+    if (typed === null) return;
+    showMessage("", false);
+    button.disabled = true;
+    callFunction({ action: "delete_client", userId: client.id, confirmName: typed }).then(function (result) {
+      button.disabled = false;
+      if (!result.ok) {
+        showMessage(result.data.error || "Could not delete the client. Please try again.", false);
+        loadClients();
+        return;
+      }
+      hideCredentials();
+      showMessage("Deleted " + label + ".", true);
+      loadClients();
+      document.dispatchEvent(new CustomEvent("businesses-changed"));
     });
   }
 

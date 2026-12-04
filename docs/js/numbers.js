@@ -197,6 +197,13 @@
       edit.setAttribute("aria-label", "Edit " + longMonth(row.period));
       edit.addEventListener("click", function () { startEdit(row); });
       action.appendChild(edit);
+      var del = document.createElement("button");
+      del.type = "button";
+      del.className = "link-btn";
+      del.textContent = "Delete";
+      del.setAttribute("aria-label", "Delete " + longMonth(row.period));
+      del.addEventListener("click", function () { deleteMonth(row, del); });
+      action.appendChild(del);
       tr.appendChild(action);
       body.appendChild(tr);
     });
@@ -230,6 +237,26 @@
     var box = $("numbersMsg");
     box.textContent = text;
     box.className = "auth-message" + (ok ? " is-ok" : "");
+  }
+
+  function deleteMonth(row, button) {
+    if (!window.confirm("Delete the numbers for " + longMonth(row.period) + "? This cannot be undone.")) return;
+    showMessage("", false);
+    button.disabled = true;
+    // .select() returns the rows really deleted, so a refusal by the database is not shown as success.
+    db.from("business_metrics")
+      .delete()
+      .eq("id", row.id)
+      .select("id")
+      .then(function (res) {
+        button.disabled = false;
+        if (res.error || !res.data || res.data.length === 0) {
+          showMessage("Could not delete that month. Please try again.", false);
+          return;
+        }
+        showMessage("Deleted " + longMonth(row.period) + ".", true);
+        load();
+      });
   }
 
   function readAmount(id) {
@@ -335,7 +362,17 @@
         load();
       });
       // A new client was created: add their business to the picker, keeping the current choice.
-      document.addEventListener("businesses-changed", function () { fetchBusinesses().then(fillBusinesses); });
+      document.addEventListener("businesses-changed", function () {
+        fetchBusinesses().then(function (fresh) {
+          fillBusinesses(fresh);
+          // If the business being viewed was deleted, move to whichever one the picker now shows.
+          if (select.value && select.value !== state.businessId) {
+            state.businessId = select.value;
+            $("numbersForm").reset();
+            load();
+          }
+        });
+      });
       start();
     });
   };
