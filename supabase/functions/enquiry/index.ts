@@ -145,7 +145,19 @@ async function sendAlerts(lead: Lead) {
 async function sendEmailAlert(lead: Lead) {
   const key = Deno.env.get("RESEND_API_KEY");
   const to = Deno.env.get("ALERT_EMAIL_TO");
-  if (!key || !to) return; // email alerts not set up
+  if (!key || !to) {
+    // Say what is missing (names only, never values) and which alert-looking names DO exist,
+    // so a typo in a secret name shows up in the logs.
+    let seen: string[] = [];
+    try {
+      seen = Object.keys(Deno.env.toObject()).filter((k) => /RESEND|ALERT|WHATSAPP/i.test(k));
+    } catch { /* not allowed to list: skip */ }
+    console.log(
+      "email alert skipped: missing " + [!key && "RESEND_API_KEY", !to && "ALERT_EMAIL_TO"].filter(Boolean).join(", ") +
+        " | alert-related settings found: " + (seen.length ? seen.join(", ") : "none"),
+    );
+    return;
+  }
   const from = Deno.env.get("ALERT_EMAIL_FROM") ?? "Website alerts <onboarding@resend.dev>";
 
   const res = await fetch("https://api.resend.com/emails", {
@@ -165,7 +177,8 @@ async function sendEmailAlert(lead: Lead) {
     }),
     signal: AbortSignal.timeout(8000),
   });
-  if (!res.ok) throw new Error("Resend answered " + res.status);
+  if (!res.ok) throw new Error("Resend answered " + res.status + " " + (await res.text()).slice(0, 300));
+  console.log("email alert sent");
 }
 
 async function sendWhatsAppAlert(lead: Lead) {
