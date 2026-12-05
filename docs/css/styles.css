@@ -193,3 +193,22 @@ h1,h2,h3{font-family:var(--display);line-height:1.1;letter-spacing:-.02em}
 /* "Show password" tick box under a password field */
 .auth-form label.show-pw{display:flex;align-items:center;gap:10px;font-weight:400;margin:-8px 0 20px;cursor:pointer}
 .auth-form .show-pw input{width:auto;margin:0;padding:0;border:0;flex:none;inline-size:20px;block-size:20px;accent-color:var(--ink)}
+
+/* Phones: each table row becomes a small card, one labelled line per cell.
+   The labels come from the column headings (see js/table-labels.js). */
+@media(max-width:640px){
+  .table-wrap{overflow:visible}
+  .data-table thead{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0)}
+  .data-table,.data-table tbody{display:block}
+  .data-table tr{display:block;margin-bottom:14px;padding:4px 14px;border:1px solid var(--line);border-radius:8px;background:var(--paper)}
+  .data-table td{display:grid;grid-template-columns:92px minmax(0,1fr);gap:4px 12px;padding:9px 0;border-bottom:1px solid var(--line);overflow-wrap:anywhere}
+  .data-table td:last-child{border-bottom:0}
+  .data-table td::before{content:attr(data-label);font-weight:600;color:var(--steel)}
+  .data-table td[data-label=""]{display:block}
+  .data-table td[data-label=""]::before{display:none}
+  .data-table td.msg{min-width:0;max-width:none}
+  .data-table td:empty{display:none}
+  .data-table select{max-width:100%}
+  /* action buttons inside a card: underline so they read as tappable, not as labels */
+  .data-table td[data-label=""] .link-btn{border-bottom-color:var(--steel);padding:8px 0}
+}
