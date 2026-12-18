@@ -205,22 +205,34 @@ function loadQuotes() {
     });
 }
 
-function changeQuoteStatus(quote, select) {
-  quoteMsg.textContent = "";
-  var changes = { status: select.value };
-  if (select.value === "followed_up") changes.last_followup_on = todayISO();
-  db.from("quotes")
-    .update(changes)
-    .eq("id", quote.id)
+function saveStatus(table, record, select, changes, message, reload) {
+  var previous = record.status;
+  message.textContent = "";
+  select.disabled = true;
+
+  function failed() {
+    select.value = previous;
+    message.textContent = "Could not change the status. Refresh and try again.";
+  }
+
+  return db.from(table).update(changes)
+    .eq("id", record.id).eq("status", previous).is("deleted_at", null)
+    .select("id")
     .then(function (res) {
-      if (res.error) {
-        quoteMsg.textContent = "Could not change the status. Please try again.";
-        select.value = quote.status;
+      if (res.error || !res.data || res.data.length !== 1) {
+        failed();
         return;
       }
-      quote.status = select.value;
-      loadQuotes();
-    });
+      record.status = changes.status;
+      return reload();
+    }, failed)
+    .finally(function () { select.disabled = false; });
+}
+
+function changeQuoteStatus(quote, select) {
+  var changes = { status: select.value };
+  if (changes.status === "followed_up") changes.last_followup_on = todayISO();
+  return saveStatus("quotes", quote, select, changes, quoteMsg, loadQuotes);
 }
 
 quoteForm.addEventListener("submit", function (event) {
@@ -445,19 +457,7 @@ function loadLeads() {
 }
 
 function changeLeadStatus(lead, select) {
-  leadMsg.textContent = "";
-  db.from("leads")
-    .update({ status: select.value })
-    .eq("id", lead.id)
-    .then(function (res) {
-      if (res.error) {
-        leadMsg.textContent = "Could not change the status. Please try again.";
-        select.value = lead.status;
-        return;
-      }
-      lead.status = select.value;
-      loadLeads();
-    });
+  return saveStatus("leads", lead, select, { status: select.value }, leadMsg, loadLeads);
 }
 
 var leadForm = document.getElementById("leadForm");
