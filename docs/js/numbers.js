@@ -8,7 +8,7 @@
   var NS = "http://www.w3.org/2000/svg";
   var MONTHS = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
   var CHART_HEIGHT = 300;
-  var state = { businessId: null, isOwner: false, rows: [] }; // rows: newest first
+  var state = { businessId: null, isOwner: false, rows: [], loadVersion: 0, selectionVersion: 0 }; // rows: newest first
 
   function $(id) { return document.getElementById(id); }
 
@@ -212,14 +212,22 @@
   /* ---------- Loading and saving ---------- */
 
   function load() {
+    // Ignore responses that belong to an earlier request or business selection.
+    var version = ++state.loadVersion;
+    var businessId = state.businessId;
     var wrap = $("vizWrap");
+    if (!businessId) {
+      wrap.classList.remove("is-loading");
+      return Promise.resolve();
+    }
     wrap.classList.add("is-loading"); // keep the old picture, dimmed, while refreshing
     return db
       .from("business_metrics")
       .select("id, period, revenue, costs, notes")
-      .eq("business_id", state.businessId)
+      .eq("business_id", businessId)
       .order("period", { ascending: false })
       .then(function (res) {
+        if (version !== state.loadVersion || businessId !== state.businessId) return;
         wrap.classList.remove("is-loading");
         if (res.error) {
           showMessage("Could not load the numbers. Please refresh the page.", false);
@@ -230,6 +238,10 @@
         });
         renderTable();
         drawChart();
+      }, function () {
+        if (version !== state.loadVersion || businessId !== state.businessId) return;
+        wrap.classList.remove("is-loading");
+        showMessage("Could not load the numbers. Please refresh the page.", false);
       });
   }
 
@@ -243,19 +255,26 @@
     if (!window.confirm("Delete the numbers for " + longMonth(row.period) + "? This cannot be undone.")) return;
     showMessage("", false);
     button.disabled = true;
+    var selection = state.selectionVersion;
     // .select() returns the rows really deleted, so a refusal by the database is not shown as success.
     db.from("business_metrics")
       .delete()
       .eq("id", row.id)
+      .eq("business_id", state.businessId)
       .select("id")
       .then(function (res) {
         button.disabled = false;
+        if (selection !== state.selectionVersion) return;
         if (res.error || !res.data || res.data.length === 0) {
           showMessage("Could not delete that month. Please try again.", false);
           return;
         }
         showMessage("Deleted " + longMonth(row.period) + ".", true);
         load();
+      }, function () {
+        button.disabled = false;
+        if (selection !== state.selectionVersion) return;
+        showMessage("Could not delete that month. Please try again.", false);
       });
   }
 
@@ -279,16 +298,20 @@
     if (sales === null || isNaN(sales)) return showMessage("Enter the sales for the month, or 0 if there were none.", false);
     if (costs === null || isNaN(costs)) return showMessage("Enter the costs for the month, or 0 if there were none.", false);
 
+    var businessId = state.businessId;
+    if (!businessId) return showMessage("Choose a business.", false);
+    var selection = state.selectionVersion;
     var period = month + "-01";
     var button = $("numbersBtn");
     button.disabled = true;
     db.from("business_metrics")
       .upsert(
-        { business_id: state.businessId, period: period, revenue: sales, costs: costs, notes: notes || null },
+        { business_id: businessId, period: period, revenue: sales, costs: costs, notes: notes || null },
         { onConflict: "business_id,period" }
       )
       .then(function (res) {
         button.disabled = false;
+        if (selection !== state.selectionVersion) return;
         if (res.error) {
           showMessage("Could not save the numbers. Please try again.", false);
           return;
@@ -296,6 +319,10 @@
         $("numbersForm").reset();
         showMessage("Saved " + longMonth(period) + ".", true);
         load();
+      }, function () {
+        button.disabled = false;
+        if (selection !== state.selectionVersion) return;
+        showMessage("Could not save the numbers. Please try again.", false);
       });
   }
 
@@ -352,25 +379,34 @@
       $("nBusinessRow").hidden = list.length < 2;
     }
 
+    function switchBusiness(id) {
+      if (id === state.businessId) return;
+      state.businessId = id || null;
+      state.selectionVersion++;
+      state.rows = [];
+      showMessage("", false);
+      $("numbersForm").reset();
+      $("numbersForm").hidden = !state.businessId;
+      $("numbersHint").hidden = !state.businessId;
+      renderTable();
+      drawChart();
+      load();
+    }
+
     fetchBusinesses().then(function (list) {
-      if (!state.businessId && list.length) state.businessId = list[0].id;
+      if (!list.some(function (b) { return b.id === state.businessId; })) {
+        state.businessId = list.length ? list[0].id : null;
+      }
       fillBusinesses(list);
       select.addEventListener("change", function () {
-        state.businessId = select.value;
-        showMessage("", false);
-        $("numbersForm").reset();
-        load();
+        switchBusiness(select.value);
       });
       // A new client was created: add their business to the picker, keeping the current choice.
       document.addEventListener("businesses-changed", function () {
         fetchBusinesses().then(function (fresh) {
           fillBusinesses(fresh);
           // If the business being viewed was deleted, move to whichever one the picker now shows.
-          if (select.value && select.value !== state.businessId) {
-            state.businessId = select.value;
-            $("numbersForm").reset();
-            load();
-          }
+          switchBusiness(select.value);
         });
       });
       start();
