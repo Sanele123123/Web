@@ -284,3 +284,7 @@ body,.dashboard-page{background:var(--page)}
 .auth-form input,.quote-form input,.quote-form select,.num-business select,.filter-field input,.filter-field select,.draft-msg,.data-table select{border-color:var(--field-outline)}
 @media(max-width:760px){.services{grid-template-columns:minmax(0,1fr)}.nav-inner,.dashboard-page .nav-inner,.login-page .nav-inner{flex-flow:row wrap}.nav-links{gap:8px;flex-wrap:wrap}.preview-content{padding:17px}}
 @media(max-width:460px){.hero h1{font-size:clamp(2.7rem,11vw,3.25rem)}.nav-inner{align-items:flex-start}.nav-links{gap:6px 12px}.preview-bar{padding-inline:13px}}
+
+/* Keep the page navigation readable over scrolled content. */
+.navbar{background:var(--paper)}
+@media(max-width:760px){html{scroll-padding-top:112px}.workspace-panel{scroll-margin-top:12px}}
