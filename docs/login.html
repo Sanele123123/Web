@@ -8,12 +8,12 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&family=Public+Sans:wght@400;600&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="css/styles.css?v=13" />
+  <link rel="stylesheet" href="css/styles.css?v=14" />
 </head>
-<body>
+<body class="login-page">
   <header class="navbar">
     <div class="container nav-inner">
-      <a href="index.html" class="brand">Sanele Hlatshwayo</a>
+      <a href="index.html" class="brand"><span class="brand-mark" aria-hidden="true">SH</span><span>Sanele Hlatshwayo</span></a>
       <nav aria-label="Primary">
         <ul class="nav-links">
           <li><a href="index.html">Back to website</a></li>
@@ -24,8 +24,9 @@
 
   <main class="auth">
     <div class="container auth-inner">
-      <h1>Log in</h1>
-      <p class="auth-lead">Use the email and password you were given.</p>
+      <p class="eyebrow"><span class="signal-dot"></span> Your business workspace</p>
+      <h1>Welcome back.</h1>
+      <p class="auth-lead">Access your quotes, leads and business numbers with the email and password you were given.</p>
       <form id="loginForm" class="auth-form" novalidate>
         <label for="email">Email</label>
         <input type="email" id="email" name="email" autocomplete="email" required />
