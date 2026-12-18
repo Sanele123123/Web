@@ -8,6 +8,7 @@ import { createClient } from "npm:@supabase/supabase-js@2";
 
 const ALLOWED_ORIGINS = ["https://sanele123123.github.io"];
 const HOURLY_CAP = 20; // most website leads accepted per hour, to blunt spam floods
+const MAX_BODY_BYTES = 16 * 1024;
 const LIMITS = { name: 100, contact: 150, message: 1000 };
 
 function corsHeaders(origin: string) {
@@ -35,6 +36,39 @@ function looksLikeContact(text: string): boolean {
   return /.+@.+\..+/.test(text) || digits.length >= 9;
 }
 
+async function readEnquiry(req: Request): Promise<
+  { body: Record<string, unknown> } | { status: 400 | 413 }
+> {
+  if (!req.body) return { status: 400 };
+  const reader = req.body.getReader();
+  const decoder = new TextDecoder("utf-8", { fatal: true });
+  let total = 0;
+  let json = "";
+  try {
+    while (true) {
+      const { value, done } = await reader.read();
+      if (done) break;
+      total += value.byteLength;
+      if (total > MAX_BODY_BYTES) {
+        void reader.cancel().catch(() => {});
+        return { status: 413 };
+      }
+      json += decoder.decode(value, { stream: true });
+    }
+    json += decoder.decode();
+    const parsed: unknown = JSON.parse(json);
+    if (parsed === null || typeof parsed !== "object" || Array.isArray(parsed)) {
+      return { status: 400 };
+    }
+    return { body: parsed as Record<string, unknown> };
+  } catch {
+    void reader.cancel().catch(() => {});
+    return { status: 400 };
+  } finally {
+    reader.releaseLock();
+  }
+}
+
 Deno.serve(async (req: Request) => {
   const origin = req.headers.get("origin") ?? "";
   if (!ALLOWED_ORIGINS.includes(origin)) {
@@ -47,12 +81,13 @@ Deno.serve(async (req: Request) => {
     return reply(405, { error: "Method not allowed." }, origin);
   }
 
-  let body: Record<string, unknown>;
-  try {
-    body = await req.json();
-  } catch {
-    return reply(400, { error: "Invalid request." }, origin);
+  const input = await readEnquiry(req);
+  if ("status" in input) {
+    return reply(input.status, {
+      error: input.status === 413 ? "This message is too large. Please shorten it." : "Invalid request.",
+    }, origin);
   }
+  const { body } = input;
 
   // Decoy field: people never see it, spam bots fill it in. Pretend it worked.
   if (clean(body.website, 200) !== "") {
