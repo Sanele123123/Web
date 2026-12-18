@@ -1,22 +1,24 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
+  <script src="js/theme.js?v=15"></script>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="robots" content="noindex" />
-  <title>Log in | Sanele Hlatshwayo</title>
+  <title>Log in | Accessible Intelligence</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&family=Public+Sans:wght@400;600&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="css/styles.css?v=14" />
+  <link rel="stylesheet" href="css/styles.css?v=15" />
 </head>
 <body class="login-page">
   <header class="navbar">
     <div class="container nav-inner">
-      <a href="index.html" class="brand"><span class="brand-mark" aria-hidden="true">SH</span><span>Sanele Hlatshwayo</span></a>
+      <a href="index.html" class="brand"><span class="brand-mark" aria-hidden="true">Ai</span><span>Accessible Intelligence</span></a>
       <nav aria-label="Primary">
         <ul class="nav-links">
           <li><a href="index.html">Back to website</a></li>
+          <li><button class="theme-toggle" type="button" id="themeToggle" aria-pressed="false" hidden><span aria-hidden="true">◐</span> Dark mode</button></li>
         </ul>
       </nav>
     </div>
@@ -36,7 +38,7 @@
         <button type="submit" class="btn" id="loginBtn">Log in</button>
         <p class="auth-message" id="loginMessage" role="alert"></p>
       </form>
-      <p class="auth-help">Need an account? <a href="https://wa.me/27715199674">Message me on WhatsApp</a>.</p>
+      <p class="auth-help">Need an account? <a href="https://wa.me/27715199674">Message us on WhatsApp</a>.</p>
     </div>
   </main>
 

@@ -1,26 +1,28 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
+  <script src="js/theme.js?v=15"></script>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Sanele Hlatshwayo | Simple tools for small businesses</title>
+  <title>Accessible Intelligence | Simple tools for small businesses</title>
   <meta name="description" content="Simple tools that save small businesses time: quote reminders, clear reports and websites. Johannesburg, South Africa." />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&family=Public+Sans:wght@400;600&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="css/styles.css?v=14" />
+  <link rel="stylesheet" href="css/styles.css?v=15" />
 </head>
 <body class="marketing-page">
   <a class="skip-link" href="#top">Skip to content</a>
   <header class="navbar">
     <div class="container nav-inner">
-      <a href="#top" class="brand"><span class="brand-mark" aria-hidden="true">SH</span><span>Sanele Hlatshwayo</span></a>
+      <a href="#top" class="brand"><span class="brand-mark" aria-hidden="true">Ai</span><span>Accessible Intelligence</span></a>
       <nav aria-label="Primary">
         <ul class="nav-links">
-          <li><a href="#services">What I do</a></li>
-          <li><a href="#example">Try it</a></li>
+          <li><a href="#services">Services</a></li>
+          <li><a href="#example">Try a demo</a></li>
           <li><a href="#contact">Contact</a></li>
           <li><a href="login.html" class="nav-login">Log in</a></li>
+          <li><button class="theme-toggle" type="button" id="themeToggle" aria-pressed="false" hidden><span aria-hidden="true">◐</span> Dark mode</button></li>
         </ul>
       </nav>
     </div>
@@ -30,44 +32,52 @@
     <section class="hero">
       <div class="container hero-inner">
         <div class="hero-copy">
-          <p class="eyebrow"><span class="signal-dot"></span> Practical automation for small businesses</p>
-          <h1>Less admin.<br />More <em>business.</em></h1>
-          <p class="hero-lead">Win back your time with smart quote follow-ups, clear business reports and a website that brings customers to you. Always stay in control.</p>
-          <div class="hero-actions"><a href="https://wa.me/27715199674" class="btn" target="_blank" rel="noopener noreferrer">Chat on WhatsApp <span aria-hidden="true">↗</span></a><a href="#example" class="btn btn-secondary">Try the demo <span aria-hidden="true">↓</span></a></div>
+          <p class="eyebrow"><span class="signal-dot"></span> Built for small businesses</p>
+          <h1>Less admin.<br />More time <em>for customers.</em></h1>
+          <p class="hero-lead">Follow up on quotes, make it easier for customers to find you, and spend less time on repetitive work. You don’t need to be technical.</p>
+          <div class="hero-actions"><a href="#contact" class="btn">Tell us what you need</a><a href="#example" class="btn btn-secondary">Try the demo <span aria-hidden="true">↓</span></a></div>
           <p class="hero-location">Johannesburg, South Africa · Working locally and remotely</p>
         </div>
-        <div class="hero-preview" aria-label="Illustrative business dashboard, not real customer data">
-          <div class="preview-bar"><span class="preview-logo">SH</span><span>Business workspace</span><span class="preview-tag">Example</span></div>
+        <aside class="hero-preview" aria-label="An example of how we help">
+          <div class="preview-bar"><span class="preview-logo" aria-hidden="true">Ai</span><span>A quote follow-up</span><span class="preview-tag">EXAMPLE</span></div>
           <div class="preview-content">
-            <div class="preview-heading"><div><p class="eyebrow">At a glance</p><h2>Your business, simplified.</h2></div><span class="preview-status"><i></i> In control</span></div>
-            <div class="preview-metrics"><div><span>Open quotes</span><strong>08</strong><small>Ready to follow up</small></div><div><span>New leads</span><strong>04</strong><small>Waiting for a reply</small></div></div>
-            <div class="preview-chart"><div><span>Business numbers</span><small>Sample figures</small></div><svg viewBox="0 0 300 105" role="img" aria-label="Illustrative rising sales trend"><defs><linearGradient id="previewGradient" x1="0" x2="0" y1="0" y2="1"><stop stop-color="#D6A83D" stop-opacity=".30"/><stop offset="1" stop-color="#D6A83D" stop-opacity="0"/></linearGradient></defs><path d="M0 25H300 M0 65H300 M0 104H300" stroke="#E3E7EC" stroke-dasharray="4 5"/><path d="M0 90 C20 87 35 58 55 65 S96 90 120 55 S158 62 180 39 S213 55 235 25 S278 32 300 7 V105H0Z" fill="url(#previewGradient)"/><path d="M0 90 C20 87 35 58 55 65 S96 90 120 55 S158 62 180 39 S213 55 235 25 S278 32 300 7" fill="none" stroke="#B88620" stroke-width="3" stroke-linecap="round"/></svg><div class="chart-labels"><span>Jul</span><span>Aug</span><span>Sep</span><span>Oct</span><span>Nov</span><span>Dec</span></div></div>
-            <div class="preview-followup"><span class="preview-icon" aria-hidden="true">↗</span><div><strong>Follow-up ready</strong><small>Review a reminder before it goes out.</small></div><span class="preview-pill">Awaiting approval</span></div>
+            <p class="eyebrow">Your next step, made clear</p>
+            <h2>Give a customer a friendly nudge.</h2>
+            <ol class="example-steps">
+              <li><span>1</span><div><strong>Spot a quote without a reply</strong><p>Know which customer to follow up with.</p></div></li>
+              <li><span>2</span><div><strong>Get a reminder draft</strong><p>Start with a message you can make your own.</p></div></li>
+              <li><span>3</span><div><strong>Send it when you're ready</strong><p>You decide whether it goes out.</p></div></li>
+            </ol>
           </div>
-        </div>
+        </aside>
       </div>
     </section>
 
     <section class="section section-tint" id="services">
       <div class="container">
         <p class="eyebrow">Built around your workflow</p>
-        <h2 class="section-title">The right tools for the work you do.</h2>
+        <h2 class="section-title">What would make your work easier?</h2>
         <p class="section-intro">Start with one bottleneck. Add more when your business needs it.</p>
         <ul class="services">
           <li class="service">
-            <span class="service-number">01 / AUTOMATION</span>
+            <span class="service-number">01 / QUOTES</span>
             <h3>Follow up on your quotes</h3>
-            <p>Customers often forget to reply to a quote. I set up a tool that writes a friendly reminder for you. You read it and approve it before it goes out.</p>
+            <p>See which quotes are waiting for a reply, then review and approve a friendly reminder.</p>
           </li>
           <li class="service">
-            <span class="service-number">02 / INSIGHTS</span>
-            <h3>See your numbers clearly</h3>
-            <p>I turn your spreadsheets into simple charts, so you can see how your business is doing at a glance.</p>
+            <span class="service-number">02 / WEBSITES</span>
+            <h3>Make it easy to find you</h3>
+            <p>Give customers a clear place to see what you do and ask for a quote from their phone.</p>
           </li>
           <li class="service">
-            <span class="service-number">03 / WEB</span>
-            <h3>Get your business online</h3>
-            <p>A simple website that tells customers what you do and how to reach you.</p>
+            <span class="service-number">03 / AUTOMATION</span>
+            <h3>Stop doing the same admin twice</h3>
+            <p>Bring enquiries into one place and cut down on copying details between tools.</p>
+          </li>
+          <li class="service">
+            <span class="service-number">04 / PRACTICAL AI</span>
+            <h3>Get a head start on the writing</h3>
+            <p>Use AI to draft routine replies or summarise notes. You review the result before using it.</p>
           </li>
         </ul>
       </div>
@@ -76,20 +86,20 @@
     <section class="section" id="example">
       <div class="container">
         <p class="eyebrow">See it in action</p>
-        <h2 class="section-title">The follow-up, without the friction.</h2>
+        <h2 class="section-title">Try a quote reminder.</h2>
         <div class="project">
-          <div class="project-copy"><p>Many customers don’t reply to a quote because they get busy, not because they said no. Try an example reminder, edit it in your own words and see how the approval step works.</p><ul class="check-list"><li>Review the draft before sending</li><li>Keep the tone personal</li><li>You decide what goes out</li></ul><p class="demo-note">This is an interactive demo with sample data. It never contacts a real customer.</p></div>
+          <div class="project-copy"><p>Imagine a customer hasn’t replied to a quote. Edit the sample reminder, then choose “Approve sample” to see what the review step feels like.</p><ul class="check-list"><li>Review the draft before sending</li><li>Keep the tone personal</li><li>You decide what goes out</li></ul><p class="demo-note">This is an interactive demo with sample data. It never contacts a real customer.</p></div>
           <figure>
             <div class="draft" aria-label="Interactive quote follow-up demo">
               <div class="draft-head"><span>Reminder ready for approval</span><span class="demo-badge">DEMO</span></div>
               <div class="draft-body">
                 <p class="draft-quote"><strong>Geyser replacement, R8,450</strong><br />Quote sent 5 days ago to Thabo</p>
                 <label for="demoMessage" class="sr-only">Sample reminder message</label><textarea class="draft-msg" id="demoMessage" rows="5" maxlength="500">Hi Thabo, just checking that you received our quote for the geyser replacement. Happy to answer any questions or book a date that suits you.</textarea>
-                <div class="draft-actions"><button class="btn demo-approve" id="demoApprove" type="button">Simulate approval</button><button class="btn btn-secondary demo-reset" id="demoReset" type="button">Reset</button></div>
+                <div class="draft-actions"><button class="btn demo-approve" id="demoApprove" type="button">Approve sample</button><button class="btn btn-secondary demo-reset" id="demoReset" type="button">Reset</button></div>
                 <p id="demoResult" class="demo-result" role="status"></p>
               </div>
             </div>
-            <figcaption class="draft-caption">Sample workflow only. No message is sent, even when you simulate approval.</figcaption>
+            <figcaption class="draft-caption">Sample workflow only. No message is sent, even when you approve the sample.</figcaption>
           </figure>
         </div>
       </div>
@@ -97,21 +107,21 @@
 
     <section class="section process-section" id="process">
       <div class="container"><p class="eyebrow">A simple way to get started</p><h2 class="section-title">From a conversation to a working tool.</h2>
-        <ol class="process-grid"><li><span>01</span><h3>Understand</h3><p>Tell me where you lose time and what you'd like to improve.</p></li><li><span>02</span><h3>Build</h3><p>We agree on the simplest solution and build it around your existing workflow.</p></li><li><span>03</span><h3>Refine</h3><p>Try the tool, share feedback and improve it together.</p></li></ol>
+        <ol class="process-grid"><li><span>01</span><h3>Understand</h3><p>Tell us which task takes up too much time.</p></li><li><span>02</span><h3>Build</h3><p>We agree on the simplest solution and build it around your existing workflow.</p></li><li><span>03</span><h3>Refine</h3><p>Try the tool, share feedback and improve it together.</p></li></ol>
         <div class="faq"><h3>Common questions</h3><details><summary>Do I need to be technical?</summary><p>No. The goal is to make day-to-day work easier, with tools you can understand and use.</p></details><details><summary>Will automation send messages without my approval?</summary><p>The quote reminder workflow is built around your review and approval before a message goes out.</p></details><details><summary>Can I start with just one service?</summary><p>Yes. We can start with the one problem that would make the biggest difference to your business.</p></details></div>
       </div>
     </section>
     <section class="section section-dark" id="contact">
       <div class="container contact-inner">
         <div class="contact-copy"><p class="eyebrow">Start a conversation</p><h2 class="section-title">Let&rsquo;s make your work easier.</h2>
-        <p class="contact-lead">Tell me what takes up too much of your time, and we&rsquo;ll find a simple fix.</p>
+        <p class="contact-lead">Tell us what takes up too much of your time, and we&rsquo;ll find a simple fix.</p>
         <div class="contact-actions">
-          <a href="https://wa.me/27715199674" class="btn" target="_blank" rel="noopener noreferrer">Chat to me on WhatsApp</a>
+          <a href="https://wa.me/27715199674" class="btn" target="_blank" rel="noopener noreferrer">Chat on WhatsApp</a>
           <a href="mailto:sanelehlatshwayo43@gmail.com" class="contact-email">sanelehlatshwayo43@gmail.com</a>
         </div></div>
 
         <form id="enquiryForm" class="enquiry" novalidate>
-          <h3>Send an enquiry</h3><p class="form-intro">Tell me a little about what you need.</p>
+          <h3>Send an enquiry</h3><p class="form-intro">Tell us a little about what you need.</p>
           <div class="enq-field">
             <label for="eName">Your name</label>
             <input type="text" id="eName" autocomplete="name" maxlength="100" required />
@@ -121,7 +131,7 @@
             <input type="text" id="eContact" autocomplete="email" maxlength="150" required />
           </div>
           <div class="enq-field">
-            <label for="eMessage">How can I help?</label>
+            <label for="eMessage">How can we help?</label>
             <textarea id="eMessage" rows="4" maxlength="1000" required></textarea>
           </div>
           <div class="enq-trap" aria-hidden="true">
@@ -130,12 +140,12 @@
           </div>
           <button type="submit" class="btn" id="enqBtn">Send enquiry</button>
           <p class="enq-message" id="enqMessage" role="status"></p>
-          <p class="enq-note">I only use your details to reply to your enquiry.</p>
+          <p class="enq-note">We only use your details to reply to your enquiry.</p>
         </form>
       </div>
     </section>
   </main>
-  <footer class="site-footer"><div class="container"><a class="brand" href="#top"><span class="brand-mark" aria-hidden="true">SH</span><span>Sanele Hlatshwayo</span></a><p>Practical tools. Real business needs.</p><a href="login.html">Client login ↗</a></div></footer>
+  <footer class="site-footer"><div class="container"><a class="brand" href="#top"><span class="brand-mark" aria-hidden="true">Ai</span><span>Accessible Intelligence</span></a><p>Practical tools. Real business needs.</p><a href="login.html">Client login ↗</a></div></footer>
 
   <script src="js/demo.js?v=14"></script>
   <script src="js/enquiry.js?v=13"></script>
