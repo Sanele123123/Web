@@ -4,16 +4,16 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="robots" content="noindex" />
-  <title>Dashboard | Sanele Hlatshwayo</title>
+  <title>Dashboard | Accessible Intelligence</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&family=Public+Sans:wght@400;600&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="css/styles.css?v=13" />
+  <link rel="stylesheet" href="css/styles.css?v=16" />
 </head>
-<body>
+<body class="dashboard-page">
   <header class="navbar">
     <div class="container nav-inner">
-      <a href="index.html" class="brand">Sanele Hlatshwayo</a>
+      <a href="index.html" class="brand"><span class="brand-mark" aria-hidden="true">Ai</span><span>Accessible Intelligence</span></a>
       <nav aria-label="Primary">
         <ul class="nav-links">
           <li><button type="button" class="link-btn" id="logoutBtn">Log out</button></li>
@@ -24,11 +24,11 @@
 
   <main class="auth">
     <div class="container dash-wide" id="dash" hidden>
-      <h1 id="welcome">Welcome</h1>
-      <p class="auth-lead" id="roleLine"></p>
+      <div class="workspace-heading"><div><p class="eyebrow"><span class="signal-dot"></span> Business workspace</p><h1 id="welcome">Welcome</h1><p class="auth-lead" id="roleLine"></p></div></div>
+      <div class="workspace-layout"><aside class="workspace-side"><nav class="workspace-nav" aria-label="Dashboard sections"><p>WORKSPACE</p><a href="#quotesSection">Quotes <span aria-hidden="true">↗</span></a><a href="#leadsSection">Leads <span aria-hidden="true">↗</span></a><a href="#numbersSection">Business numbers <span aria-hidden="true">↗</span></a><a href="#clientsSection" id="clientsNav" hidden>Clients <span aria-hidden="true">↗</span></a><a href="#binSection">Bin <span aria-hidden="true">↗</span></a><a href="#accountSection">Account <span aria-hidden="true">↗</span></a></nav><div class="workspace-note"><strong>Stay in control.</strong><p>Manage your work, one step at a time.</p></div></aside><div class="workspace-content">
 
-      <section class="quotes" aria-labelledby="quotesTitle">
-        <h2 id="quotesTitle">Quotes</h2>
+      <section class="quotes workspace-panel" id="quotesSection" aria-labelledby="quotesTitle">
+        <h2 id="quotesTitle">Quotes</h2><p class="panel-lead">Track customer quotes and their follow-up status.</p>
 
         <form id="quoteForm" class="quote-form" hidden novalidate>
           <div class="field" id="qBusinessRow" hidden>
@@ -55,6 +55,7 @@
         </form>
         <p class="auth-message" id="quoteMsg" role="alert"></p>
 
+        <div class="table-tools" id="quotesFilter" hidden><div class="filter-field"><label for="quotesSearch">Search quotes</label><input type="search" id="quotesSearch" placeholder="Search records" autocomplete="off" /></div><div class="filter-field"><label for="quotesStatus">Status</label><select id="quotesStatus"><option value="">All statuses</option><option value="sent">Sent</option><option value="followed_up">Followed up</option><option value="accepted">Accepted</option><option value="declined">Declined</option></select></div><button type="button" class="link-btn filter-clear" id="quotesClear">Clear filters</button><span class="filter-count" id="quotesMatches" role="status"></span></div>
         <div class="table-wrap">
           <table id="quoteTable" class="data-table">
             <thead>
@@ -75,8 +76,8 @@
         <p class="auth-help" id="quoteEmpty" hidden>No quotes yet. Add your first one above.</p>
       </section>
 
-      <section class="leads quotes" aria-labelledby="leadsTitle">
-        <h2 id="leadsTitle">Leads <span class="count" id="leadsCount"></span></h2>
+      <section class="leads quotes workspace-panel" id="leadsSection" aria-labelledby="leadsTitle">
+        <h2 id="leadsTitle">Leads <span class="count" id="leadsCount"></span></h2><p class="panel-lead">Organise enquiries and move opportunities through your pipeline.</p>
 
         <form id="leadForm" class="quote-form" hidden novalidate>
           <div class="field" id="lBusinessRow" hidden>
@@ -98,6 +99,7 @@
           <button type="submit" class="btn" id="leadBtn">Add lead</button>
         </form>
         <p class="auth-message" id="leadMsg" role="alert"></p>
+        <div class="table-tools" id="leadsFilter" hidden><div class="filter-field"><label for="leadsSearch">Search leads</label><input type="search" id="leadsSearch" placeholder="Search records" autocomplete="off" /></div><div class="filter-field"><label for="leadsStatus">Status</label><select id="leadsStatus"><option value="">All statuses</option><option value="new">New</option><option value="contacted">Contacted</option><option value="won">Won</option><option value="lost">Lost</option></select></div><button type="button" class="link-btn filter-clear" id="leadsClear">Clear filters</button><span class="filter-count" id="leadsMatches" role="status"></span></div>
         <div class="table-wrap">
           <table id="leadTable" class="data-table">
             <thead>
@@ -117,8 +119,8 @@
         <p class="auth-help" id="leadEmpty" hidden>No leads yet. Website enquiries and leads you add will appear here.</p>
       </section>
 
-      <section class="numbers quotes" aria-labelledby="numbersTitle">
-        <h2 id="numbersTitle">Business numbers</h2>
+      <section class="numbers quotes workspace-panel" id="numbersSection" aria-labelledby="numbersTitle">
+        <h2 id="numbersTitle">Business numbers</h2><p class="panel-lead">See sales, costs and profit across months.</p>
 
         <div class="field num-business" id="nBusinessRow" hidden>
           <label for="nBusiness">Business</label>
@@ -182,7 +184,7 @@
         <p class="auth-help" id="numbersEmpty" hidden>No numbers yet. Add your first month above.</p>
       </section>
 
-      <section class="clients quotes" id="clientsSection" aria-labelledby="clientsTitle" hidden>
+      <section class="clients quotes workspace-panel" id="clientsSection" aria-labelledby="clientsTitle" hidden>
         <h2 id="clientsTitle">Clients</h2>
         <p class="auth-help">Create a login for a client's business. You will get a temporary password to send them.</p>
         <form id="clientForm" class="quote-form" novalidate>
@@ -231,7 +233,7 @@
         <p class="auth-help" id="clientEmpty" hidden>No clients yet. Create your first one above.</p>
       </section>
 
-      <section class="bin quotes" aria-labelledby="binTitle">
+      <section class="bin quotes workspace-panel" id="binSection" aria-labelledby="binTitle">
         <h2 id="binTitle">Bin <span class="count" id="binCount"></span></h2>
         <p class="auth-help">Deleted quotes and leads stay here for 7 days, then they are removed for good.</p>
         <p class="auth-message" id="binMsg" role="alert"></p>
@@ -252,7 +254,7 @@
         <p class="auth-help" id="binEmpty" hidden>The bin is empty.</p>
       </section>
 
-      <section class="account quotes" aria-labelledby="accountTitle">
+      <section class="account quotes workspace-panel" id="accountSection" aria-labelledby="accountTitle">
         <h2 id="accountTitle">Change password</h2>
         <form id="passwordForm" class="auth-form" novalidate>
           <label for="pwNew">New password</label>
@@ -264,9 +266,10 @@
           <p class="auth-message" id="pwMsg" role="status"></p>
         </form>
       </section>
+      </div></div>
     </div>
-    <div class="container auth-inner" id="loading">
-      <p class="auth-lead">Loading...</p>
+    <div class="container auth-inner" id="loading" role="status">
+      <p class="auth-lead"><span class="loading-dot" aria-hidden="true"></span> Loading your workspace…</p>
     </div>
   </main>
 
@@ -278,5 +281,6 @@
   <script src="js/show-password.js?v=13"></script>
   <script src="js/account.js?v=13"></script>
   <script src="js/dashboard.js?v=13"></script>
+  <script src="js/workspace-ui.js?v=14"></script>
 </body>
 </html>
