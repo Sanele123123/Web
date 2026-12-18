@@ -1,7 +1,6 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <script src="js/theme.js?v=15"></script>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="robots" content="noindex" />
@@ -9,7 +8,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&family=Public+Sans:wght@400;600&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="css/styles.css?v=15" />
+  <link rel="stylesheet" href="css/styles.css?v=16" />
 </head>
 <body class="dashboard-page">
   <header class="navbar">
@@ -18,7 +17,6 @@
       <nav aria-label="Primary">
         <ul class="nav-links">
           <li><button type="button" class="link-btn" id="logoutBtn">Log out</button></li>
-          <li><button class="theme-toggle" type="button" id="themeToggle" aria-pressed="false" hidden><span aria-hidden="true">◐</span> Dark mode</button></li>
         </ul>
       </nav>
     </div>
@@ -26,7 +24,7 @@
 
   <main class="auth">
     <div class="container dash-wide" id="dash" hidden>
-      <div class="workspace-heading"><div><p class="eyebrow"><span class="signal-dot"></span> Business workspace</p><h1 id="welcome">Welcome</h1><p class="auth-lead" id="roleLine"></p></div><span class="workspace-label">Your dashboard</span></div>
+      <div class="workspace-heading"><div><p class="eyebrow"><span class="signal-dot"></span> Business workspace</p><h1 id="welcome">Welcome</h1><p class="auth-lead" id="roleLine"></p></div></div>
       <div class="workspace-layout"><aside class="workspace-side"><nav class="workspace-nav" aria-label="Dashboard sections"><p>WORKSPACE</p><a href="#quotesSection">Quotes <span aria-hidden="true">↗</span></a><a href="#leadsSection">Leads <span aria-hidden="true">↗</span></a><a href="#numbersSection">Business numbers <span aria-hidden="true">↗</span></a><a href="#clientsSection" id="clientsNav" hidden>Clients <span aria-hidden="true">↗</span></a><a href="#binSection">Bin <span aria-hidden="true">↗</span></a><a href="#accountSection">Account <span aria-hidden="true">↗</span></a></nav><div class="workspace-note"><strong>Stay in control.</strong><p>Manage your work, one step at a time.</p></div></aside><div class="workspace-content">
 
       <section class="quotes workspace-panel" id="quotesSection" aria-labelledby="quotesTitle">
