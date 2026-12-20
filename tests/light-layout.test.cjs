@@ -2,10 +2,13 @@
 const fs=require('node:fs'),assert=require('node:assert/strict');
 const css=fs.readFileSync('docs/css/styles.css','utf8');
 assert.match(css,/color-scheme:only light/);
+const workspaceCss=fs.readFileSync('docs/css/workspace-light.css','utf8');
+assert.match(workspaceCss,/color-scheme:\s*only light/);
+assert.doesNotMatch(workspaceCss,/@import|url\(|prefers-color-scheme|data-theme|theme-toggle/);
 assert.doesNotMatch(css,/prefers-color-scheme|data-theme|theme-toggle/);
 for(const page of ['index','login','dashboard']){
  const html=fs.readFileSync('docs/'+page+'.html','utf8');
- assert.match(html,/styles\.css\?v=16/);
+ assert.match(html,/styles\.css\?v=16[\s\S]*workspace-light\.css\?v=1/);
  assert.doesNotMatch(html,/themeToggle|theme\.js|data-theme|Dark mode/);
  const ids=[...html.matchAll(/\sid="([^"]+)"/g)].map(x=>x[1]);
  assert.equal(new Set(ids).size,ids.length,page+' duplicate IDs');
@@ -15,4 +18,6 @@ for(const page of ['index','login','dashboard']){
    assert.ok(fs.existsSync('docs/'+link),page+' missing '+link);
  }
 }
+const home=fs.readFileSync('docs/index.html','utf8');
+assert.match(home,/Fictional quote planner example[\s\S]*href="#example"/);
 console.log('PASS light-only CSS, all three pages, unique IDs, label and link targets, and stylesheet cache bump');
