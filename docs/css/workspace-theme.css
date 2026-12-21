@@ -66,3 +66,8 @@
 /* Keep field errors visible in either theme without relying on color alone. */
 .enquiry [aria-invalid="true"] { outline: 2px solid currentColor; outline-offset: 2px; }
 .enquiry .enq-note { line-height: 1.6; }
+
+.service-kicker { display:flex; align-items:center; gap:9px; min-width:0; }
+.service-icon { display:grid; place-items:center; width:36px; height:36px; flex:none;
+  border:1px solid var(--line); border-radius:11px; background:var(--tint); color:var(--brand-strong); }
+.service-icon svg { display:block; width:20px; height:20px; }
