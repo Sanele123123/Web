@@ -125,7 +125,7 @@
           <a href="mailto:sanelehlatshwayo43@gmail.com" class="contact-email">sanelehlatshwayo43@gmail.com</a>
         </div></div>
 
-        <form id="enquiryForm" class="enquiry" novalidate>
+        <form id="enquiryForm" class="enquiry" aria-describedby="enqPrivacy" method="post" novalidate>
           <h3>Send an enquiry</h3><p class="form-intro">Tell us a little about what you need.</p>
           <div class="enq-field">
             <label for="eName">Your name</label>
@@ -133,7 +133,7 @@
           </div>
           <div class="enq-field">
             <label for="eContact">Phone number or email</label>
-            <input type="text" id="eContact" autocomplete="email" maxlength="150" required />
+            <input type="text" id="eContact" maxlength="150" required />
           </div>
           <div class="enq-field">
             <label for="eMessage">How can we help?</label>
@@ -145,7 +145,7 @@
           </div>
           <button type="submit" class="btn" id="enqBtn">Send enquiry</button>
           <p class="enq-message" id="enqMessage" role="status"></p>
-          <p class="enq-note">We only use your details to reply to your enquiry.</p>
+          <p class="enq-note" id="enqPrivacy">We save your name, contact details and message so we can respond. Please don’t include passwords, ID numbers or payment details.</p>
         </form>
       </div>
     </section>
@@ -153,6 +153,6 @@
   <footer class="site-footer"><div class="container"><a class="brand" href="#top"><span class="brand-mark" aria-hidden="true">Ai</span><span>Accessible Intelligence</span></a><p>Practical tools. Real business needs.</p><a href="login.html">Client login ↗</a></div></footer>
 
   <script src="js/demo.js?v=14"></script>
-  <script src="js/enquiry.js?v=13"></script>
+  <script src="js/enquiry.js?v=14"></script>
 </body>
 </html>

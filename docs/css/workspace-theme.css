@@ -62,3 +62,7 @@
   --series-1:#cae29e; --series-2:#91c8bb; --grid:#475649; --axis:#889d88;
 }
 [data-theme="dark"] .viz-hit:hover,[data-theme="dark"] .viz-hit:focus { fill:#f3f7ef15; }
+
+/* Keep field errors visible in either theme without relying on color alone. */
+.enquiry [aria-invalid="true"] { outline: 2px solid currentColor; outline-offset: 2px; }
+.enquiry .enq-note { line-height: 1.6; }
