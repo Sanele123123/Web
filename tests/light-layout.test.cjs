@@ -9,7 +9,7 @@ assert.doesNotMatch(css,/prefers-color-scheme|data-theme|theme-toggle/);
 for(const page of ['index','login','dashboard']){
  const html=fs.readFileSync('docs/'+page+'.html','utf8');
  assert.match(html,/styles\.css\?v=16[\s\S]*workspace-light\.css\?v=1/);
- assert.doesNotMatch(html,/themeToggle|theme\.js|data-theme|Dark mode/);
+ assert.match(html,/workspace-theme\.css[\s\S]*workspace-theme\.js[\s\S]*id="themeToggle"/);
  const ids=[...html.matchAll(/\sid="([^"]+)"/g)].map(x=>x[1]);
  assert.equal(new Set(ids).size,ids.length,page+' duplicate IDs');
  for(const [,id] of html.matchAll(/(?:href="#|\sfor=")([^"]+)"/g))assert.ok(ids.includes(id),page+' missing #'+id);
@@ -20,4 +20,4 @@ for(const page of ['index','login','dashboard']){
 }
 const home=fs.readFileSync('docs/index.html','utf8');
 assert.match(home,/Fictional quote planner example[\s\S]*href="#example"/);
-console.log('PASS light-only CSS, all three pages, unique IDs, label and link targets, and stylesheet cache bump');
+console.log('PASS light baseline and dark switch, all three pages, unique IDs, label and link targets, and stylesheet cache bump');
